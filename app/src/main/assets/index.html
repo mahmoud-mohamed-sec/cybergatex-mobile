@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b09">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>CyberGateX Mobile</title>
+<meta name="claude:search" content="A mobile cybersecurity learning app with short lessons, interactive capture-the-flag challenges, XP levels, badges, a leaderboard and downloadable certificates. Learners use a simulated Linux terminal, packet viewer, vulnerable login form, JWT editor and hash cracker. Black, yellow and cream design, Arabic and English. Similar to TryHackMe or Hack The Box Academy.">
+<style>@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2')}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ecd8,#0b0b09);--ink:light-dark(#121210,#f4ecd8);--mut:light-dark(#5d574a,#a8a08c);--card:light-dark(#fffaf0,#17160f);--line:light-dark(#e2d7bd,#2a281f);--y:#ffd400;--yt:light-dark(#8a6d00,#ffd400);--ok:light-dark(#1d7a3a,#5bd67f);--bad:light-dark(#b3261e,#ff6b5e);--term:#0a0a08}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em}h1{font-size:clamp(28px,7vw,40px)}h2{font-size:22px}h3{font-size:18px}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px;background:var(--card);border:1px solid var(--line)}
+button.pri{background:var(--y);color:#121210;border-color:var(--y);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+textarea{min-height:90px;resize:vertical}
+.mono,code,pre,textarea.mono{font-family:"JetBrains Mono",ui-monospace,monospace;direction:ltr;text-align:left}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;background:var(--line);padding:1px 6px;border-radius:6px;font-size:.9em}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1}
+.stack>*+*{margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+#top .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+#brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;background:none;border:0;padding:0}
+#brand small{display:block;font-size:11px;font-weight:400;color:var(--mut);line-height:1}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.chip.y{background:var(--y);color:#121210;border-color:var(--y)}
+#lang{min-height:36px;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
+</style>
+<header id="top"><div class="in">
+  <button id="brand" aria-label="Home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#121210"/><rect x="1" y="1" width="32" height="32" rx="8" fill="none" stroke="#ffd400" stroke-width="2"/><path d="M9 26V14a8 8 0 0 1 16 0v12" fill="none" stroke="#f4ecd8" stroke-width="3"/><rect x="15" y="17" width="4" height="4" fill="#ffd400"/><rect x="15" y="22" width="4" height="4" fill="#ffd400"/><rect x="11" y="22" width="3" height="3" fill="#ffd400" opacity=".6"/><rect x="20" y="22" width="3" height="3" fill="#ffd400" opacity=".6"/></svg>
+    <span>CyberGateX<small>packetandpixel</small></span>
+  </button>
+  <span class="grow"></span>
+  <span class="chip" id="streakChip" title="streak">🔥 0</span>
+  <span class="chip y" id="xpChip">0 XP</span>
+  <button id="lang">EN</button>
+</div></header>
+
+<main id="view" class="wrap" aria-live="polite"></main>
+
+<style>
+#nav{position:fixed;inset:auto 0 0 0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#nav .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;font-size:12px;color:var(--mut);text-decoration:none;min-height:56px}
+#nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+#nav a.on{color:var(--ink);font-weight:700}#nav a.on svg{stroke:var(--yt)}
+</style>
+<nav id="nav"><div class="in">
+  <a href="#home" data-r="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="nHome"></span></a>
+  <a href="#paths" data-r="paths"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="12" r="2"/></svg><span data-t="nPaths"></span></a>
+  <a href="#tools" data-r="tools"><svg viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3M17 4v0M4 20l9-9M7 4h4v4H7zM4 7h3"/></svg><span data-t="nTools"></span></a>
+  <a href="#board" data-r="board"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span data-t="nBoard"></span></a>
+  <a href="#me" data-r="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="nMe"></span></a>
+</div></nav>
+
+<style>
+#sheet{position:fixed;inset:0;z-index:50;display:none;background:#0009;align-items:flex-end;justify-content:center}
+#sheet.open{display:flex}
+#sheet .box{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:#121210;color:#f4ecd8;border:1px solid var(--y);border-radius:14px;padding:10px 16px;font-weight:600;display:none;max-width:90vw;text-align:center}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+</style>
+<div id="sheet" role="dialog" aria-modal="true"><div class="box" id="sheetBox"></div></div>
+<div id="toast" role="status"></div>
+<canvas id="fx"></canvas>
+
+<style>
+/* views */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:#121210;color:#f4ecd8;border-radius:22px;padding:18px;position:relative;overflow:hidden}
+.hero .ring{width:112px;height:112px;position:relative}
+.hero .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;line-height:1;text-align:center}
+.hero .ring b small{display:block;font-size:11px;font-weight:400;color:#a8a08c}
+.hero .bars{position:absolute;inset:auto 0 0 0;height:6px;background:repeating-linear-gradient(90deg,#ffd400 0 10px,transparent 10px 16px);opacity:.5}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.1}.stat span{font-size:13px;color:var(--mut)}
+.trk{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;color:inherit}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#121210;border:1px solid #2a281f}
+.ico svg{width:28px;height:28px;stroke:#ffd400;fill:none;stroke-width:2}
+.pbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:var(--y);border-radius:9px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
+.sec-h h2{margin:0}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;text-decoration:none;color:inherit}
+.dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-weight:700;font-size:14px}
+.dot.done{background:var(--y);border-color:var(--y);color:#121210}
+.dot.lock{opacity:.5}
+.tag{font-size:12px;border-radius:8px;padding:2px 8px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.tag.e{color:var(--ok)}.tag.m{color:var(--yt)}.tag.h{color:var(--bad)}
+.list>*+*{margin-top:8px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.badge{text-align:center;padding:12px 6px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.badge .b{width:48px;height:48px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:22px;filter:grayscale(1);opacity:.5}
+.badge.on .b{background:var(--y);filter:none;opacity:1}
+.back{background:none;border:0;padding:6px 0;min-height:40px;color:var(--mut);font-weight:600}
+.lesson p{margin:.4em 0 .9em}
+.lesson h3{margin-top:1.2em}
+.qopt{display:block;width:100%;text-align:start;margin-top:8px}
+.qopt.sel{border:2px solid var(--y)}.qopt.ok{border-color:var(--ok);color:var(--ok);font-weight:700}.qopt.no{border-color:var(--bad);color:var(--bad)}
+.flagbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.solved{border:2px solid var(--y);background:light-dark(#fff6c2,#221f0a);border-radius:16px;padding:14px}
+.layer{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;align-items:center;margin:4px 0;font-size:14px}
+.layer i{display:block;height:26px;border-radius:7px;background:var(--y);color:#121210;font-style:normal;font-weight:600;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start}
+.lb .me{background:light-dark(#fff6c2,#221f0a)}
+</style>
+<style>
+/* sim widgets (always dark, like real tools) */
+.term{background:var(--term);color:#d8f5c8;border-radius:14px;border:1px solid #2a281f;font:14px/1.5 "JetBrains Mono",monospace;direction:ltr;text-align:left;overflow:hidden}
+.term .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#17160f;color:#a8a08c;font-size:12px}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#3a372b}.term .bar i:first-child{background:#ffd400}
+.term .out{height:300px;overflow:auto;padding:10px 12px;white-space:pre-wrap;word-break:break-all}
+.term .ln{display:flex;gap:8px;padding:0 12px 10px;align-items:center}
+.term .ps{color:#ffd400;white-space:nowrap}
+.term input{font-size:16px;background:transparent;border:0;color:#f4ecd8;padding:6px 0;border-radius:0;font-family:inherit}
+.term input:focus{outline:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#121210;scrollbar-width:none}
+.chips button{flex:none;min-height:34px;padding:4px 10px;background:#1f1d14;border:1px solid #33301f;color:#f4ecd8;font:13px "JetBrains Mono",monospace;border-radius:9px}
+.term .y{color:#ffd400}.term .r{color:#ff6b5e}.term .c{color:#8fd3ff}
+.pk{background:var(--term);color:#f4ecd8;border-radius:14px;overflow:hidden;border:1px solid #2a281f;direction:ltr;text-align:left}
+.pk table{font:12px/1.4 "JetBrains Mono",monospace}.pk th{color:#a8a08c;position:sticky;top:0;background:#17160f}
+.pk tr.sel{background:#3a3210}.pk tbody tr{cursor:pointer}.pk td,.pk th{border-color:#2a281f;white-space:nowrap}
+.pk .tbl{max-height:260px;overflow:auto}.pk .dump{border-top:1px solid #2a281f;padding:10px 12px;white-space:pre;font:12px/1.5 "JetBrains Mono",monospace;overflow-x:auto;min-height:90px;color:#d8f5c8}
+.pk input{background:#17160f;border:0;border-radius:0;border-bottom:1px solid #2a281f;color:#ffd400;font-family:"JetBrains Mono",monospace}
+.brw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;color:#1a1a1a;direction:ltr;text-align:left}
+.brw .url{display:flex;gap:6px;padding:8px;background:#e9e6dc}
+.brw .url input{background:#fff;border-color:#cfcabb;color:#1a1a1a;font-family:"JetBrains Mono",monospace;font-size:14px;padding:8px 10px}
+.brw .url button{min-height:40px;padding:6px 12px;background:#121210;color:#ffd400;border:0}
+.brw .pg{min-height:220px;padding:16px;font-family:Georgia,serif}
+.brw .pg pre{font:13px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;margin:0}
+.brw a{color:#0645ad}
+.sqlq{background:var(--term);color:#f4ecd8;border-radius:12px;padding:12px;font:13px/1.6 "JetBrains Mono",monospace;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all}
+.sqlq .k{color:#8fd3ff}.sqlq .s{color:#ffd400}.sqlq .cm{color:#6c6757}
+.resp{border-radius:12px;padding:12px;font:13px/1.6 "JetBrains Mono",monospace;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;background:var(--term);color:#d8f5c8;border:1px solid #2a281f}
+.resp.bad{color:#ff8a80}
+.photo{border-radius:14px;overflow:hidden;background:#121210}
+</style>
+
+<script>
+{
+/* ================= i18n ================= */
+const T={
+ar:{nHome:"الرئيسية",nPaths:"المسارات",nTools:"الأدوات",nBoard:"المتصدرين",nMe:"حسابي",
+welcome:"أهلاً",cont:"كمّل من هنا",daily:"تحدي اليوم",tracks:"المسارات",all:"الكل",level:"المستوى",xp:"نقطة خبرة",solved:"تحدي اتحل",streak:"أيام متتالية",certs:"شهادات",
+lesson:"درس",ctf:"تحدي CTF",locked:"افتح الدرس الأول عشان تفتح التحديات",start:"ابدأ",open:"افتح",done:"خلصته",
+quiz:"اختبار سريع",check:"تحقق",retry:"حاول تاني",passQuiz:"ممتاز! كل الإجابات صح",failQuiz:"في إجابات غلط، راجع الدرس وجرب تاني",finishLesson:"أنهِ الدرس",
+flag:"الفلاج",submit:"إرسال",flagPh:"PNP{...}",wrong:"الفلاج غلط، كمّل تدوير",fmt:"صيغة الفلاج: \u2066PNP{...}\u2069",right:"صح! اتحل التحدي",
+hints:"تلميحات",hintCost:"يخصم {n} نقطة",showHint:"اكشف التلميح",pts:"نقطة",next:"التالي",backTo:"رجوع",
+easy:"سهل",med:"متوسط",hard:"صعب",mission:"المهمة",solvedOn:"اتحل",earned:"كسبت",
+cert:"الشهادة",getCert:"استلم الشهادة",certReady:"شهادتك جاهزة!",download:"تحميل الصورة",longPress:"اضغط مطوّل على الصورة لحفظها",certId:"رقم التحقق",
+toolsT:"صندوق أدوات الهاكر",toolsD:"فك وتشفير وهاش — كل اللي محتاجه لحل التحديات.",input:"المدخل",output:"الناتج",useOut:"استخدم الناتج كمدخل",copy:"نسخ",copied:"اتنسخ",shift:"إزاحة",
+boardT:"لوحة المتصدرين",boardD:"ترتيب حي لكل المتعلمين على التطبيق.",boardOff:"لوحة المتصدرين الحية جاية في تحديث قريب. تقدمك محفوظ بأمان على جهازك.",you:"إنت",loading:"جاري التحميل…",empty:"لسه مفيش حد، كن الأول!",
+verifyT:"التحقق من شهادة",verifyPh:"اكتب رقم التحقق",verify:"تحقق",valid:"شهادة صحيحة",invalid:"مش لاقي شهادة بالرقم ده",
+meT:"حسابي",badgesT:"الإنجازات",nick:"اسمك المستعار",save:"حفظ",exportT:"نسخ احتياطي للتقدم",exportD:"انسخ الكود ده واحتفظ بيه، أو الصق كود قديم لاسترجاع تقدمك.",importB:"استرجاع",reset:"مسح كل التقدم",resetQ:"متأكد؟ هيتمسح كل التقدم والشهادات.",yes:"أيوه امسح",no:"لأ",
+obT:"بوابتك لعالم الأمن السيبراني",obD:"دروس قصيرة، تحديات CTF حقيقية بتتحل من موبايلك، مستويات، وشهادات باسمك.",obNick:"اختار اسم مستعار (هيظهر في المتصدرين والشهادة)",go:"يلا نبدأ",
+lvlUp:"مستوى جديد!",badgeNew:"إنجاز جديد",synced:"متزامن",local:"محفوظ محلياً",
+ranks:["مبتدئ","سكريبت كيدي","متتبع حزم","صياد ثغرات","مختبر اختراق","فريق أحمر","هاكر نخبة","أسطورة سيبرانية"],
+appear:"اللي هيظهر في الشهادة",progress:"التقدم",of:"من",master:"شهادة المحترف الشاملة",masterD:"خلّص كل المسارات عشان تاخدها",
+run:"تشغيل",attempts:"محاولات",found:"لقيتها",notFound:"مش موجودة في القايمة",addDigits:"جرّب كمان كل كلمة + رقمين (00–99)",
+sendTok:"ابعت التوكن لـ /admin",build:"ابني التوكن",header:"الهيدر",payload:"البيانات",
+post:"انشر التعليق",login:"دخول",user:"اسم المستخدم",pass:"كلمة السر",liveQ:"الاستعلام اللي بيتنفذ على السيرفر",
+filter:"فلتر (مثال: ftp أو port==21)",tapPk:"اضغط على أي حزمة تشوف محتواها",viewSrc:"عرض المصدر",
+},
+en:{nHome:"Home",nPaths:"Paths",nTools:"Tools",nBoard:"Ranks",nMe:"Me",
+welcome:"Welcome",cont:"Continue",daily:"Today's challenge",tracks:"Paths",all:"All",level:"Level",xp:"XP",solved:"Solved",streak:"Day streak",certs:"Certificates",
+lesson:"Lesson",ctf:"CTF challenge",locked:"Finish the lesson to unlock the challenges",start:"Start",open:"Open",done:"Done",
+quiz:"Quick quiz",check:"Check",retry:"Try again",passQuiz:"Perfect! All correct",failQuiz:"Some answers are wrong — review and retry",finishLesson:"Finish lesson",
+flag:"Flag",submit:"Submit",flagPh:"PNP{...}",wrong:"Wrong flag, keep digging",fmt:"Flag format: PNP{...}",right:"Correct! Challenge solved",
+hints:"Hints",hintCost:"Costs {n} pts",showHint:"Reveal hint",pts:"pts",next:"Next",backTo:"Back",
+easy:"Easy",med:"Medium",hard:"Hard",mission:"Mission",solvedOn:"Solved",earned:"Earned",
+cert:"Certificate",getCert:"Claim certificate",certReady:"Your certificate is ready!",download:"Download image",longPress:"Long-press the image to save it",certId:"Verification ID",
+toolsT:"Hacker toolkit",toolsD:"Decode, encode and hash — everything you need for the challenges.",input:"Input",output:"Output",useOut:"Use output as input",copy:"Copy",copied:"Copied",shift:"Shift",
+boardT:"Leaderboard",boardD:"Live ranking of everyone learning on this app.",boardOff:"The live leaderboard is coming in a future update. Your progress is saved safely on this device.",you:"You",loading:"Loading…",empty:"Nobody yet — be first!",
+verifyT:"Verify a certificate",verifyPh:"Enter verification ID",verify:"Verify",valid:"Valid certificate",invalid:"No certificate with that ID",
+meT:"My profile",badgesT:"Achievements",nick:"Your handle",save:"Save",exportT:"Progress backup",exportD:"Copy this code and keep it, or paste an old code to restore your progress.",importB:"Restore",reset:"Erase all progress",resetQ:"Sure? All progress and certificates will be erased.",yes:"Yes, erase",no:"No",
+obT:"Your gate into cybersecurity",obD:"Bite-size lessons, real CTF challenges you solve from your phone, levels, and certificates in your name.",obNick:"Pick a handle (shown on the leaderboard and certificate)",go:"Let's go",
+lvlUp:"Level up!",badgeNew:"New achievement",synced:"Synced",local:"Saved locally",
+ranks:["Newbie","Script Kiddie","Packet Sniffer","Bug Hunter","Pentester","Red Teamer","Elite Hacker","Cyber Legend"],
+appear:"Shown on your certificate",progress:"Progress",of:"of",master:"Master certificate",masterD:"Finish every path to earn it",
+run:"Run",attempts:"attempts",found:"Found",notFound:"Not in the list",addDigits:"Also try every word + two digits (00–99)",
+sendTok:"Send token to /admin",build:"Build token",header:"Header",payload:"Payload",
+post:"Post comment",login:"Log in",user:"Username",pass:"Password",liveQ:"Query the server runs",
+filter:"Filter (e.g. ftp or port==21)",tapPk:"Tap any packet to see its bytes",viewSrc:"View source",
+}};
+let S; // state
+const t=(k,v)=>{let s=(T[S?.lang||'ar'][k]??T.en[k]??k);if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
+const L=o=>o==null?'':typeof o==='string'?o:(o[S.lang]??o.en);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const sha=async s=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,''))));
+const b64ue=s=>b64e(s).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+const b64ud=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return b64d(s)};
+
+/* ================= icons ================= */
+const IC={
+net:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/></svg>',
+lin:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>',
+web:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+cry:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>',
+for:'<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21M8 10h4M10 8v4"/></svg>'};
+
+/* ================= content ================= */
+const authLog=(()=>{let r=7,o=[];const rnd=n=>(r=(r*9301+49297)%233280,Math.floor(r/233280*n));
+const ips=['45.33.12.9','103.75.190.11','91.240.118.2'];let m=0,s=10;
+const ts=()=>{s+=rnd(9)+1;if(s>59){s-=60;m++}return 'Dec 15 03:'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
+o.push(ts()+' gatex sshd[811]: Accepted publickey for mahmoud from 192.168.1.10 port 50122 ssh2');
+for(let i=0;i<46;i++){const a=i>14&&i%3!==0;const ip=a?'185.220.101.45':ips[rnd(3)];const u=a?'root':['admin','test','oracle','pi'][rnd(4)];
+o.push(ts()+' gatex sshd['+(900+i)+']: Failed password for '+(a?'':'invalid user ')+u+' from '+ip+' port '+(40000+rnd(20000))+' ssh2')}
+o.push(ts()+' gatex sshd[1001]: Accepted password for root from 185.220.101.45 port 51877 ssh2');
+o.push(ts()+' gatex sshd[1001]: pam_unix(sshd:session): session opened for user root');
+o.push(ts()+' gatex CRON[1020]: pam_unix(cron:session): session opened for user root');
+return o.join('\n')})();
+const firmware=(()=>{let r=3,o='';const junk=n=>{let s='';for(let i=0;i<n;i++){r=(r*1103515245+12345)%2147483648;const v=r%40;s+=v<28?String.fromCharCode(1+v):String.fromCharCode(0xC0+v)}return s};
+['ELF','GLIBC_2.34','/lib/ld-linux.so','gatex_cam_v2.1','PNP{str1ngs_r3v34l_4ll}','debug_mode=0','admin:changeme','http://update.gatex.local/fw'].forEach(w=>{o+=junk(30+(r%25))+w});return o+junk(40)})();
+
+const HOME='/home/student';
+const TRACKS=[
+{id:'net',ic:'net',title:{ar:'أساسيات الشبكات',en:'Network fundamentals'},desc:{ar:'الحزم، البورتات، والبروتوكولات اللي بتفضح الباسوردات.',en:'Packets, ports, and the protocols that leak passwords.'},
+items:[
+{id:'net-l',type:'lesson',title:{ar:'البيانات بتمشي إزاي؟',en:'How data travels'},
+body:{ar:`<p>أي حاجة بتبعتها على الإنترنت بتتقسم لـ<b>حزم (packets)</b>. كل حزمة شايلة عنوان المرسل والمستقبل والبورت والبيانات نفسها.</p>
+<h3>طبقات TCP/IP</h3><div class="layers"></div>
+<h3>البورتات</h3><p>البورت زي رقم الشقة في العمارة: الـIP هو العمارة والبورت بيحدد الخدمة. أشهرهم: <code>21 FTP</code> · <code>22 SSH</code> · <code>53 DNS</code> · <code>80 HTTP</code> · <code>443 HTTPS</code>.</p>
+<h3>الخطر: النص الصريح</h3><p>بروتوكولات قديمة زي FTP وTelnet وHTTP بتبعت كل حاجة <b>من غير تشفير</b>. أي حد على نفس الشبكة بأداة زي Wireshark يقدر يقرا الباسورد حرفياً. الحل: SFTP وSSH وHTTPS.</p>
+<h3>الفحص (Scanning)</h3><p>أداة <code>nmap</code> بتسأل جهاز: "أنهي بورتات مفتوحة عندك؟" وده أول خطوة في أي اختبار اختراق. بعدها <code>nc</code> (netcat) بيخليك تكلم الخدمة مباشرة.</p>`,
+en:`<p>Everything you send online is split into <b>packets</b>. Each one carries the sender and receiver address, a port, and the data itself.</p>
+<h3>TCP/IP layers</h3><div class="layers"></div>
+<h3>Ports</h3><p>A port is like a flat number in a building: the IP is the building, the port picks the service. Common ones: <code>21 FTP</code> · <code>22 SSH</code> · <code>53 DNS</code> · <code>80 HTTP</code> · <code>443 HTTPS</code>.</p>
+<h3>The danger: cleartext</h3><p>Old protocols like FTP, Telnet and HTTP send everything <b>unencrypted</b>. Anyone on the same network with a tool like Wireshark can read the password verbatim. The fix: SFTP, SSH, HTTPS.</p>
+<h3>Scanning</h3><p><code>nmap</code> asks a host "which ports are open?" — step one of any penetration test. Then <code>nc</code> (netcat) lets you talk to a service directly.</p>`},
+quiz:[{q:{ar:'SSH شغال افتراضياً على أنهي بورت؟',en:'SSH runs on which port by default?'},o:['21','22','80','443'],a:1},
+{q:{ar:'أنهي بروتوكول بيبعت الباسورد كنص صريح؟',en:'Which protocol sends passwords in cleartext?'},o:['HTTPS','SSH','FTP','SFTP'],a:2},
+{q:{ar:'وظيفة nmap الأساسية؟',en:"nmap's main job?"},o:{ar:['تشفير الملفات','اكتشاف البورتات المفتوحة','كسر الباسوردات','إرسال إيميلات'],en:['Encrypt files','Discover open ports','Crack passwords','Send email']},a:1}]},
+{id:'n1',type:'ctf',d:'e',p:100,kind:'packets',h:'e70376fbe972e7266d77a78ce091be127dbfb6aeabe13f55f288d6b38c6e3983',title:{ar:'حزم مكشوفة',en:'Sniffed in plain sight'},
+story:{ar:'التقطنا ترافيك من شبكة شركة. موظف دخل على سيرفر النسخ الاحتياطي بـFTP. لاقي الباسورد — هو نفسه الفلاج.',en:'We captured traffic on a company network. An employee logged into the backup server over FTP. Find the password — it is the flag.'},
+hints:[{ar:'فلتر على ftp بس.',en:'Filter on ftp only.'},{ar:'دوّر على أمر PASS.',en:'Look for the PASS command.'}]},
+{id:'n2',type:'ctf',d:'m',p:150,kind:'term',h:'6df5da16753a7a9929c962f61c964b36afedd08b774aeb0859f7a6ee28d1dd04',title:{ar:'الباب المفتوح',en:'The open door'},
+story:{ar:'إنت جوه الشبكة 10.10.0.0/24. في جهاز عليه خدمة غريبة على بورت مش معروف. لاقيه، كلّمه، وخد الفلاج.',en:'You are inside 10.10.0.0/24. One host runs an odd service on a non-standard port. Find it, talk to it, grab the flag.'},
+hints:[{ar:'جرب: nmap 10.10.0.0/24',en:'Try: nmap 10.10.0.0/24'},{ar:'بعد ما تلاقي البورت: nc <ip> <port>',en:'Once you find the port: nc <ip> <port>'}]}]},
+{id:'lin',ic:'lin',title:{ar:'لينكس للهاكرز',en:'Linux for hackers'},desc:{ar:'التيرمنال سلاحك: ملفات مخفية، لوجات، وفك ترميز.',en:'The terminal is your weapon: hidden files, logs, decoding.'},
+items:[
+{id:'lin-l',type:'lesson',title:{ar:'البقاء في التيرمنال',en:'Terminal survival'},
+body:{ar:`<p>معظم السيرفرات في العالم شغالة لينكس، وكل أداة أمن تقريباً بتشتغل من التيرمنال.</p>
+<h3>أوامر لازم تحفظها</h3><p><code>ls -la</code> يعرض كل الملفات حتى المخفية · <code>cd</code> يتنقل · <code>cat</code> يقرا ملف · <code>pwd</code> إنت فين.</p>
+<h3>الملفات المخفية</h3><p>أي ملف اسمه بيبدأ بنقطة (زي <code>.secret</code>) مش بيظهر مع <code>ls</code> العادي. لازم <code>-a</code>.</p>
+<h3>grep والـpipe</h3><p><code>grep "كلمة" ملف</code> بيطلع السطور اللي فيها الكلمة. والـ<code>|</code> بيوصل ناتج أمر لأمر تاني: <code>cat auth.log | grep Accepted</code>.</p>
+<h3>Base64</h3><p>ترميز مش تشفير! أي حد يفكه بـ<code>base64 -d</code>. لو لقيت نص طويل حروف وأرقام وبينتهي بـ<code>=</code> غالباً base64.</p>`,
+en:`<p>Most servers on earth run Linux, and nearly every security tool runs in a terminal.</p>
+<h3>Must-know commands</h3><p><code>ls -la</code> lists everything, hidden included · <code>cd</code> moves · <code>cat</code> reads a file · <code>pwd</code> shows where you are.</p>
+<h3>Hidden files</h3><p>Any file whose name starts with a dot (like <code>.secret</code>) is hidden from plain <code>ls</code>. You need <code>-a</code>.</p>
+<h3>grep and pipes</h3><p><code>grep "word" file</code> prints matching lines. A <code>|</code> feeds one command's output into the next: <code>cat auth.log | grep Accepted</code>.</p>
+<h3>Base64</h3><p>Encoding, not encryption! Anyone reverses it with <code>base64 -d</code>. Long runs of letters and digits ending in <code>=</code> are usually base64.</p>`},
+quiz:[{q:{ar:'إزاي تشوف الملفات المخفية؟',en:'How do you show hidden files?'},o:['ls','ls -a','cat -h','pwd'],a:1},
+{q:{ar:'الرمز | بيعمل إيه؟',en:'What does | do?'},o:{ar:['بيمسح الملف','بيوصل ناتج أمر لأمر تاني','بيشفر النص','بيقفل التيرمنال'],en:['Deletes a file','Pipes output into another command','Encrypts text','Closes the terminal']},a:1},
+{q:{ar:'Base64 يعتبر…',en:'Base64 is…'},o:{ar:['تشفير قوي','هاش','ترميز يتفك بسهولة','بروتوكول شبكات'],en:['Strong encryption','A hash','Easily reversed encoding','A network protocol']},a:2}]},
+{id:'l1',type:'ctf',d:'e',p:100,kind:'term',h:'43691a8c79288c262e5cecc90f695203f7f768fc7d8d264505c1c9949267a9c1',title:{ar:'الملف الخفي',en:'Hidden in the dots'},
+story:{ar:'دخلت على جهاز موظف. هو متأكد إن مفيش حاجة حساسة في الهوم بتاعه. اثبت إنه غلطان.',en:"You're on an employee's machine. He swears nothing sensitive is in his home folder. Prove him wrong."},
+hints:[{ar:'ls لوحده مش بيقول كل حاجة.',en:'Plain ls does not tell you everything.'},{ar:'ls -a ثم cat على الملف اللي بيبدأ بنقطة.',en:'ls -a, then cat the file starting with a dot.'}]},
+{id:'l2',type:'ctf',d:'m',p:150,kind:'term',h:'4c3b8dbcf9f378295425158b4b2c54d4d8a6c0f7ecc8564a3c105ff78a204ccb',title:{ar:'مين دخل بالليل؟',en:'Who got in at night?'},
+story:{ar:'السيرفر اتخترق الساعة 3 الفجر. حلّل /var/log/auth.log ولاقي IP المهاجم اللي عمل brute force ونجح يدخل. الفلاج: PNP{IP}',en:'The server was breached at 3 AM. Analyse /var/log/auth.log and find the attacker IP that brute-forced its way in. Flag: PNP{IP}'},
+hints:[{ar:'دخول ناجح بيتسجل بكلمة Accepted.',en:'Successful logins are logged as Accepted.'},{ar:'grep Accepted /var/log/auth.log — وخد بالك إن في دخول طبيعي من شبكة داخلية.',en:'grep Accepted /var/log/auth.log — note one login is a normal internal one.'}]},
+{id:'l3',type:'ctf',d:'m',p:150,kind:'term',h:'a6ba5decfd95a7fbf57872f919aff8a5581d7f7c76110f9c4011089b3d3706ea',title:{ar:'ملاحظة مرمّزة',en:'Encoded note'},
+story:{ar:'لقينا ملف note.b64 على السيرفر. المطوّر فاكر إن كده "مشفر". فكّه.',en:'We found note.b64 on the server. The developer thinks it is "encrypted". Decode it.'},
+hints:[{ar:'اسم الملف بيقولك نوع الترميز.',en:'The file name tells you the encoding.'},{ar:'base64 -d note.b64',en:'base64 -d note.b64'}]}]},
+{id:'web',ic:'web',title:{ar:'أمن تطبيقات الويب',en:'Web app security'},desc:{ar:'استطلاع، SQL Injection، XSS، وثغرات JWT.',en:'Recon, SQL injection, XSS and JWT flaws.'},
+items:[
+{id:'web-l',type:'lesson',title:{ar:'أخطر ثغرات الويب',en:'The deadliest web bugs'},
+body:{ar:`<p>قايمة <b>OWASP Top 10</b> هي المرجع العالمي لأخطر ثغرات الويب. هنمسك أشهرهم.</p>
+<h3>الاستطلاع (Recon)</h3><p>ملف <code>robots.txt</code> بيقول لمحركات البحث متدخلش أماكن معينة — وده بالظبط اللي بيدل الهاكر عليها. وكمان تعليقات الـHTML في المصدر ممكن تفضح معلومات.</p>
+<h3>SQL Injection</h3><p>لما السيرفر يلزق مدخلاتك جوه الاستعلام مباشرة، تقدر تغيّر منطقه. مثال: <code>' OR '1'='1</code> بيخلي الشرط دايماً صح. <b>الحماية:</b> Prepared Statements.</p>
+<h3>XSS</h3><p>لو الموقع بيعرض كلامك من غير ما يعمل encoding، تقدر تحقن JavaScript يشتغل في متصفح غيرك ويسرق الكوكيز. <b>الحماية:</b> Output Encoding وCSP وكوكيز HttpOnly.</p>
+<h3>JWT</h3><p>التوكن فيه 3 أجزاء: header.payload.signature. لو السيرفر بيقبل <code>alg: none</code> يبقى أي حد يقدر يزوّر التوكن من غير توقيع. <b>الحماية:</b> حدد الخوارزمية المسموحة على السيرفر.</p>`,
+en:`<p>The <b>OWASP Top 10</b> is the global reference for the most dangerous web flaws. Let's take the famous ones.</p>
+<h3>Recon</h3><p><code>robots.txt</code> tells search engines where not to go — which is exactly where a hacker looks. HTML comments in the page source can leak too.</p>
+<h3>SQL injection</h3><p>When a server pastes your input straight into a query, you can change its logic. <code>' OR '1'='1</code> makes the condition always true. <b>Defence:</b> prepared statements.</p>
+<h3>XSS</h3><p>If a site echoes your text without encoding it, you can inject JavaScript that runs in someone else's browser and steals cookies. <b>Defence:</b> output encoding, CSP, HttpOnly cookies.</p>
+<h3>JWT</h3><p>A token has 3 parts: header.payload.signature. If the server accepts <code>alg: none</code>, anyone can forge a token with no signature. <b>Defence:</b> pin the allowed algorithm on the server.</p>`},
+quiz:[{q:{ar:'أفضل حماية من SQL Injection؟',en:'Best defence against SQL injection?'},o:['Prepared statements','Base64','robots.txt','HTTPS'],a:0},
+{q:{ar:'XSS بيشتغل فين؟',en:'Where does XSS execute?'},o:{ar:['على قاعدة البيانات','في متصفح الضحية','في الراوتر','في الـDNS'],en:['In the database','In the victim’s browser','In the router','In DNS']},a:1},
+{q:{ar:'ليه alg:none خطر في JWT؟',en:'Why is alg:none dangerous in JWT?'},o:{ar:['بيبطّأ السيرفر','بيسمح بتوكن من غير توقيع','بيشفر البيانات مرتين','مش خطر'],en:['Slows the server','Allows unsigned tokens','Double-encrypts data','It is not']},a:1}]},
+{id:'w1',type:'ctf',d:'e',p:100,kind:'browser',h:'a7ec5953c2ad1155793744a2bfca32ba6fee0ef1646b81e63cbd51c2d5eac4cf',title:{ar:'الروبوت فتّان',en:'Robots tell secrets'},
+story:{ar:'متجر NileShop لسه ما اتفتحش. المطورين سابوا حاجة مش المفروض تتشاف. استطلع الموقع.',en:'NileShop has not launched yet. The devs left something that should not be public. Recon the site.'},
+hints:[{ar:'اعرض مصدر الصفحة الرئيسية.',en:'View the home page source.'},{ar:'افتح /robots.txt وزور المسارات الممنوعة.',en:'Open /robots.txt and visit the disallowed paths.'}]},
+{id:'w2',type:'ctf',d:'m',p:200,kind:'sqli',h:'a1c3527eccd1deb3c3cb0df8d7aad7373680aae31c563bd153d1d345c12d0a20',title:{ar:'ادخل من غير باسورد',en:'Log in without a password'},
+story:{ar:'لوحة تحكم NileShop. مش معاك الباسورد، بس شايف الاستعلام اللي بيتنفذ. ادخل كأدمن.',en:'The NileShop admin panel. You do not have the password, but you can see the query it runs. Get in as admin.'},
+hints:[{ar:'الاقتباس \' بيقفل النص. جرّبه وشوف الاستعلام بيتغير إزاي.',en:'A quote \' closes the string. Try it and watch the query change.'},{ar:"جرّب اسم المستخدم: admin' --",en:"Try the username: admin' --"}]},
+{id:'w3',type:'ctf',d:'m',p:200,kind:'xss',h:'5268c9643ce44a8e43494db077afb1f4d595a796b364a112d277f9f8f11c61c0',title:{ar:'سرقة الكوكي',en:'Cookie heist'},
+story:{ar:'دفتر الزوار بيعرض التعليقات زي ما هي، والأدمن بيراجعها كل دقيقة. خلّي متصفحه يشغّل كودك.',en:'The guestbook renders comments as-is, and an admin bot reviews them every minute. Make its browser run your code.'},
+hints:[{ar:'جرب تكتب HTML بدل نص عادي.',en:'Try writing HTML instead of plain text.'},{ar:'<img src=x onerror=alert(document.cookie)>',en:'<img src=x onerror=alert(document.cookie)>'}]},
+{id:'w4',type:'ctf',d:'h',p:300,kind:'jwt',h:'0e0316e885854e9aea74beb2e7d58c088e352ccb4e7ad71dee57e5c3ae7c1b82',title:{ar:'زوّر التوكن',en:'Forge the token'},
+story:{ar:'السيرفر أداك توكن كـguest. صفحة /admin للأدمن بس. السيرفر ده فيه ثغرة مشهورة في التحقق من الخوارزمية.',en:'The server gave you a guest token. /admin is admin-only. This server has a famous flaw in how it checks the algorithm.'},
+hints:[{ar:'غيّر role لـadmin.',en:'Change role to admin.'},{ar:'غيّر alg لـnone وسيب التوقيع فاضي.',en:'Set alg to none and leave the signature empty.'}]}]},
+{id:'cry',ic:'cry',title:{ar:'التشفير والهاش',en:'Crypto & hashing'},desc:{ar:'الفرق بين الترميز والتشفير والهاش، وكسر الباسوردات.',en:'Encoding vs encryption vs hashing, and cracking passwords.'},
+items:[
+{id:'cry-l',type:'lesson',title:{ar:'ترميز ≠ تشفير ≠ هاش',en:'Encoding ≠ encryption ≠ hashing'},
+body:{ar:`<h3>الترميز (Encoding)</h3><p>تحويل شكل البيانات بس، من غير سر: Base64، Hex، URL. أي حد يرجعه.</p>
+<h3>التشفير (Encryption)</h3><p>محتاج مفتاح. من غير المفتاح مش هتعرف الأصل. AES مثلاً. أما شفرات قديمة زي <b>قيصر</b> و<b>ROT13</b> (إزاحة الحروف 13) فبتتكسر في ثانية.</p>
+<h3>الهاش (Hashing)</h3><p>اتجاه واحد: من الباسورد لبصمة ثابتة الطول (SHA-256). مينفعش يترجع… بس لو الباسورد ضعيف، المهاجم يجرّب قايمة كلمات ويقارن البصمات — ده اسمه <b>هجوم القاموس</b>. وبيضيف "قواعد" زي إضافة أرقام في الآخر.</p>
+<h3>الحماية</h3><p>باسوردات طويلة وعشوائية، وعلى السيرفر استخدم bcrypt أو Argon2 مع salt.</p>`,
+en:`<h3>Encoding</h3><p>Changes the shape of data, no secret involved: Base64, hex, URL encoding. Anyone can reverse it.</p>
+<h3>Encryption</h3><p>Needs a key; without it you cannot recover the original (e.g. AES). Old ciphers like <b>Caesar</b> and <b>ROT13</b> (shift letters by 13) break in a second.</p>
+<h3>Hashing</h3><p>One-way: password to a fixed-length fingerprint (SHA-256). It cannot be reversed… but if the password is weak, an attacker hashes a word list and compares — a <b>dictionary attack</b> — adding "rules" like trailing digits.</p>
+<h3>Defence</h3><p>Long random passwords, and on the server use bcrypt or Argon2 with a salt.</p>`},
+quiz:[{q:{ar:'أنهي واحد محتاج مفتاح سري؟',en:'Which needs a secret key?'},o:['Base64','Encryption','Hex','SHA-256'],a:1},
+{q:{ar:'الهاش ممكن يترجع للأصل مباشرة؟',en:'Can a hash be directly reversed?'},o:{ar:['أيوه دايماً','لأ، بس ممكن نخمّن ونقارن','لو معاك المفتاح','بس في لينكس'],en:['Always','No, but you can guess and compare','With the key','Only on Linux']},a:1},
+{q:{ar:'ROT13 لـ"A" يبقى؟',en:'ROT13 of "A" is?'},o:['B','M','N','Z'],a:2}]},
+{id:'c1',type:'ctf',d:'e',p:100,kind:'cipher',h:'26e2a571b0ea66864b2965396efeea96fdbfafc5fa99885adc03032a8f0c36ee',data:'CAC{e0g13_vf_abg_rapelcgvba}',title:{ar:'إزاحة 13',en:'Shift by 13'},
+story:{ar:'رسالة اتلقطت من قناة سرية. شكلها فلاج بس الحروف متلخبطة.',en:'A message intercepted from a covert channel. Looks like a flag, but the letters are scrambled.'},
+hints:[{ar:'CAC ممكن تكون PNP بعد إزاحة؟',en:'Could CAC be PNP after a shift?'},{ar:'افتح الأدوات واستخدم ROT13.',en:'Open Tools and use ROT13.'}]},
+{id:'c2',type:'ctf',d:'m',p:150,kind:'cipher',h:'517523eda4d8dc6b676f77c5e68a975d8d0b01e8cccd98ece4f6604362aa10cc',data:'554535516532773065544e79633138775a6c387a626d4d775a4446755a33303d',title:{ar:'طبقات',en:'Layers'},
+story:{ar:'نص فيه أرقام وحروف من a لـf بس. وراه طبقة تانية.',en:'Text with only digits and a–f. There is another layer behind it.'},
+hints:[{ar:'أرقام وحروف a-f بس = Hex.',en:'Only digits and a–f = hex.'},{ar:'Hex ← نص، والنص ده Base64.',en:'Hex → text, and that text is Base64.'}]},
+{id:'c3',type:'ctf',d:'h',p:250,kind:'crack',h:'01d60d57b997720ad066cf8f14947b8b0ce8eb79d45feb926c78ffb58076520f',data:'6a84917f8a4cecc9035c92202b26cbd0f298cfff99d499fa29a572313dddfe46',title:{ar:'اكسر الهاش',en:'Crack the hash'},
+story:{ar:'سرّبنا هاش SHA-256 لباسورد الأدمن. هاجمه بقاموس. الفلاج: PNP{الباسورد}',en:'We leaked the admin password SHA-256. Run a dictionary attack. Flag: PNP{password}'},
+hints:[{ar:'القايمة لوحدها مش كفاية. الناس بتحب تضيف أرقام في الآخر.',en:'The list alone is not enough. People love adding digits at the end.'},{ar:'فعّل خيار "كلمة + رقمين".',en:'Enable the "word + two digits" rule.'}]}]},
+{id:'for',ic:'for',title:{ar:'الأدلة الرقمية وOSINT',en:'Forensics & OSINT'},desc:{ar:'الميتاداتا والبصمات اللي الملفات بتسيبها.',en:'Metadata and the traces files leave behind.'},
+items:[
+{id:'for-l',type:'lesson',title:{ar:'البصمات الرقمية',en:'Digital footprints'},
+body:{ar:`<h3>ميتاداتا الصور (EXIF)</h3><p>صور الموبايل بتحفظ جواها: نوع الجهاز، الوقت، وأحياناً <b>إحداثيات GPS</b> بالظبط. صورة واحدة ممكن تكشف بيتك.</p>
+<h3>تحويل الإحداثيات</h3><p>EXIF بيكتب الإحداثيات بالدرجات والدقايق والثواني: الرقم العشري = درجات + دقايق/60 + ثواني/3600.</p>
+<h3>strings</h3><p>الملفات الثنائية (برامج، فيرموير) شكلها رموز غريبة، بس جواها نصوص مقروءة: روابط، باسوردات، رسائل. أمر <code>strings</code> بيطلعها.</p>
+<h3>احمي نفسك</h3><p>اقفل الموقع في إعدادات الكاميرا، وامسح الميتاداتا قبل ما تنشر أي صورة.</p>`,
+en:`<h3>Photo metadata (EXIF)</h3><p>Phone photos store the device model, the time and sometimes exact <b>GPS coordinates</b>. One photo can reveal your home.</p>
+<h3>Converting coordinates</h3><p>EXIF writes degrees, minutes, seconds: decimal = degrees + minutes/60 + seconds/3600.</p>
+<h3>strings</h3><p>Binary files (programs, firmware) look like garbage, but hide readable text: URLs, passwords, messages. The <code>strings</code> command pulls it out.</p>
+<h3>Protect yourself</h3><p>Turn off location in your camera settings and strip metadata before posting photos.</p>`},
+quiz:[{q:{ar:'EXIF ممكن يكشف إيه؟',en:'What can EXIF reveal?'},o:{ar:['مكان التصوير','الباسورد','الـIP بتاعك','ولا حاجة'],en:['Where it was taken','Your password','Your IP','Nothing']},a:0},
+{q:{ar:'30° 30\' 0" بالعشري؟',en:'30° 30\' 0" as decimal?'},o:['30.3','30.5','30.30','31'],a:1},
+{q:{ar:'أمر يطلع النصوص من ملف ثنائي؟',en:'Command that extracts text from a binary?'},o:['grep','strings','cd','nmap'],a:1}]},
+{id:'f1',type:'ctf',d:'m',p:150,kind:'exif',h:'fde780d4faf12299032e2df7cf259a17edc8c9c9c71cdc03f9097b4ab2c6dc5a',title:{ar:'الصورة بتتكلم',en:'The photo talks'},
+story:{ar:'مشتبه فيه نشر الصورة دي وقال إنه في القاهرة. الميتاداتا بتقول غير كده. في أنهي مدينة اتصورت؟ الفلاج: PNP{city} بالإنجليزي.',en:'A suspect posted this photo claiming to be in Cairo. The metadata disagrees. Which city was it taken in? Flag: PNP{city} in English.'},
+hints:[{ar:'حوّل GPS لعشري: 31.21 و 29.91',en:'Convert GPS to decimal: 31.21, 29.91'},{ar:'مدينة ساحلية مصرية فيها مكتبة شهيرة.',en:'A coastal Egyptian city with a famous library.'}]},
+{id:'f2',type:'ctf',d:'m',p:150,kind:'term',h:'0f53fffc4a9209a8e76b4e55b3db6ff8f33ca3481877da1092a537dacdcceb76',title:{ar:'فيرموير الكاميرا',en:'Camera firmware'},
+story:{ar:'سحبنا فيرموير كاميرا مراقبة. cat بيطلع رموز. المصنّع ساب حاجة جوه.',en:'We dumped a CCTV camera firmware. cat shows garbage. The vendor left something inside.'},
+hints:[{ar:'أداة strings.',en:'The strings tool.'},{ar:'strings firmware.bin | grep PNP',en:'strings firmware.bin | grep PNP'}]}]}
+];
+const ITEMS={};TRACKS.forEach(tr=>tr.items.forEach(it=>{it.tr=tr;ITEMS[it.id]=it}));
+const ALL=Object.values(ITEMS);
+const CTFS=ALL.filter(i=>i.type==='ctf');
+
+/* terminal environments */
+const TERM={
+n2:{host:'kali',files:{[HOME+'/mission.txt']:'Target network: 10.10.0.0/24\nYour box: 10.10.0.5\nFind the odd service and talk to it.'},chips:['cat mission.txt','nmap 10.10.0.0/24','nmap 10.10.0.7','nc 10.10.0.7 1337','help'],
+ cmds:{nmap:a=>{const x=a.filter(v=>!v.startsWith('-'))[0];if(!x)return'Usage: nmap <target>';
+  if(x==='10.10.0.0/24')return'Starting Nmap 7.95\nNmap scan report for 10.10.0.1  (gateway)\nHost is up (0.0012s latency).\nNmap scan report for 10.10.0.5  (you)\nHost is up.\nNmap scan report for 10.10.0.7\nHost is up (0.0031s latency).\nNmap done: 256 IP addresses (3 hosts up)';
+  if(x==='10.10.0.7')return'Nmap scan report for 10.10.0.7\nPORT     STATE SERVICE\n22/tcp   open  ssh\n80/tcp   open  http\n1337/tcp open  waste?\n\nNmap done: 1 IP address (1 host up)';
+  if(x==='10.10.0.1')return'PORT   STATE SERVICE\n53/tcp open  domain\n80/tcp open  http (router admin)';
+  if(x==='10.10.0.5')return'All 1000 scanned ports are closed';return'Note: Host seems down.'},
+ nc:a=>{const[h,p]=a.filter(v=>!v.startsWith('-'));if(!h||!p)return'Usage: nc <host> <port>';if(h!=='10.10.0.7')return'nc: connect to '+h+' port '+p+' failed: Connection refused';
+  return{22:'SSH-2.0-OpenSSH_9.6p1 Ubuntu-3\n(connection closed)',80:'HTTP/1.1 400 Bad Request\nServer: nginx\n(connection closed)',1337:'+--------------------------------+\n|  GateKeeper v1.3 — debug port  |\n+--------------------------------+\nWARNING: authorized staff only\nFLAG: PNP{p0rt_5c4n_m4st3r}\n(connection closed)'}[p]||'nc: connect to '+h+' port '+p+' (tcp) failed: Connection refused'},
+ ping:a=>a[0]?'PING '+a[0]+': 64 bytes, time=1.2 ms\n--- 1 packets transmitted, 1 received':'Usage: ping <host>',
+ ifconfig:()=>'eth0: inet 10.10.0.5  netmask 255.255.255.0  broadcast 10.10.0.255',ip:()=>'2: eth0    inet 10.10.0.5/24 brd 10.10.0.255'}},
+l1:{host:'ws-ahmed',files:{[HOME+'/readme.txt']:'Nothing sensitive here. Trust me.\n-- Ahmed',[HOME+'/docs/todo.txt']:'- renew domain\n- move secret out of home folder (later...)',[HOME+'/.secret']:'PNP{h1dd3n_d0t_f1l3s}',[HOME+'/.bash_history']:'ls\nnano .secret\nexit'},chips:['ls','ls -la','cat readme.txt','cat docs/todo.txt','help']},
+l2:{host:'gatex-srv',files:{[HOME+'/mission.txt']:'Breach at ~03:00. Logs: /var/log/auth.log\nFlag = PNP{attacker_ip}','/var/log/auth.log':authLog,'/var/log/syslog':'Dec 15 03:10:01 gatex systemd[1]: Started Daily apt activities.'},chips:['cat mission.txt','tail /var/log/auth.log','grep Failed /var/log/auth.log','grep Accepted /var/log/auth.log','help']},
+l3:{host:'dev-box',files:{[HOME+'/note.b64']:'Tm90ZSB0byBzZWxmOiB0aGUgYmFja3VwIGtleSBpcyBQTlB7YjRzM182NF8xc19uMHRfY3J5cHQwfSAtIGRlbGV0ZSB0aGlzIGZpbGUh',[HOME+'/app.py']:'# TODO: real encryption\nprint("hello")'},chips:['ls','cat note.b64','base64 -d note.b64','help']},
+f2:{host:'lab',files:{[HOME+'/firmware.bin']:firmware,[HOME+'/README']:'Dumped from camera model GX-CAM2 over UART.'},chips:['ls','cat firmware.bin','file firmware.bin','strings firmware.bin','strings firmware.bin | grep PNP']}
+};
+
+/* ================= state ================= */
+const KEY='cgx.state.v1';
+const fresh=()=>({v:1,nick:'',lang:'ar',xp:0,done:{},hint:{},days:[],certs:{},badges:{},quiz:{},t:0});
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'null')||{})}catch(e){S=fresh()}
+let DB=null,USER=null,UID=null,syncState='local',pushT=0,BOARD=null;
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(pushT);pushT=setTimeout(push,1200);hdr()}
+async function push(){if(!DB||!UID)return;try{await DB.doc('data/users/'+UID+'/state').set(JSON.parse(JSON.stringify(S)));
+ const certIds=Object.entries(S.certs).map(([k,c])=>c.id+':'+k+':'+c.date);
+ await DB.doc('board/'+UID).set({nick:S.nick.slice(0,24)||'anon',xp:S.xp,solved:solvedN(),certs:certIds,t:Date.now()});syncState='synced'}catch(e){syncState='local'}}
+async function initCloud(){try{const[u,d]=await Promise.all([claude.use('user'),claude.use('db')]);if(!u||!d)return;USER=u;DB=d;UID=await u.id();if(!UID){DB=null;return}
+ const snap=await DB.doc('data/users/'+UID+'/state').get();
+ if(snap.exists){const r=snap.data();if((r.xp||0)>S.xp||(!S.nick&&r.nick)){const keepLang=S.lang;S=Object.assign(fresh(),JSON.parse(JSON.stringify(r)));S.lang=keepLang;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};route()}else push()}else if(S.nick)push();
+ syncState='synced';
+ DB.collection('board').orderBy('xp','desc').limit(100).onSnapshot(q=>{BOARD=q.docs.map(x=>({id:x.id,...x.data()}));if(cur==='board')route()},()=>{});
+}catch(e){DB=null}}
+
+/* ================= progress helpers ================= */
+const isDone=id=>!!S.done[id];
+const solvedN=()=>CTFS.filter(c=>isDone(c.id)).length;
+const lvl=xp=>Math.floor(Math.sqrt(xp/40))+1;
+const lvlXp=l=>40*(l-1)**2;
+const rank=l=>T[S.lang].ranks[Math.min(l-1,7)];
+const trProg=tr=>{const d=tr.items.filter(i=>isDone(i.id)).length;return[d,tr.items.length]};
+const unlocked=it=>it.type==='lesson'||isDone(it.tr.items[0].id);
+function streak(){const set=new Set(S.days);let n=0,d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);
+ for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+function nextItem(){for(const tr of TRACKS)for(const it of tr.items)if(!isDone(it.id)&&unlocked(it))return it;return null}
+function daily(){const open=CTFS.filter(c=>!isDone(c.id));const pool=open.length?open:CTFS;const d=today().split('-').join('')|0;return pool[d%pool.length]}
+const BADGES=[
+{id:'first',e:'🩸',n:{ar:'أول دم',en:'First blood'},ok:()=>solvedN()>=1},
+{id:'clean',e:'🧠',n:{ar:'من غير تلميح',en:'No hints'},ok:()=>CTFS.some(c=>isDone(c.id)&&!(S.hint[c.id]>0))},
+{id:'student',e:'📘',n:{ar:'طالب مجتهد',en:'Bookworm'},ok:()=>ALL.filter(i=>i.type==='lesson').every(i=>isDone(i.id))},
+{id:'net',e:'📡',n:{ar:'سيد الشبكات',en:'Net master'},ok:()=>!!S.certs.net},
+{id:'lin',e:'🐧',n:{ar:'بطريق التيرمنال',en:'Terminal penguin'},ok:()=>!!S.certs.lin},
+{id:'web',e:'🕸️',n:{ar:'صياد الويب',en:'Web hunter'},ok:()=>!!S.certs.web},
+{id:'cry',e:'🔐',n:{ar:'كاسر الشفرات',en:'Codebreaker'},ok:()=>!!S.certs.cry},
+{id:'for',e:'🔎',n:{ar:'محقق رقمي',en:'Digital detective'},ok:()=>!!S.certs.for},
+{id:'k1',e:'⚡',n:{ar:'1000 نقطة',en:'1000 XP'},ok:()=>S.xp>=1000},
+{id:'streak3',e:'🔥',n:{ar:'3 أيام ورا بعض',en:'3-day streak'},ok:()=>streak()>=3},
+{id:'hard',e:'💀',n:{ar:'قاهر الصعب',en:'Hard mode'},ok:()=>CTFS.filter(c=>c.d==='h').every(c=>isDone(c.id))},
+{id:'all',e:'👑',n:{ar:'أسطورة',en:'Legend'},ok:()=>ALL.every(i=>isDone(i.id))}];
+function award(id,pts){const before=lvl(S.xp);S.done[id]={t:Date.now(),p:pts};S.xp+=pts;if(!S.days.includes(today()))S.days.push(today());S.days=S.days.slice(-60);
+ const msgs=[];const it=ITEMS[id];const[d,n]=trProg(it.tr);if(d===n&&!S.certs[it.tr.id]){S.certs[it.tr.id]={date:today(),id:''};mkCertId(it.tr.id)}
+ if(ALL.every(i=>isDone(i.id))&&!S.certs.master){S.certs.master={date:today(),id:''};mkCertId('master')}
+ for(const b of BADGES)if(!S.badges[b.id]&&b.ok()){S.badges[b.id]=today();msgs.push(t('badgeNew')+': '+L(b.n))}
+ if(lvl(S.xp)>before)msgs.unshift(t('lvlUp')+' '+lvl(S.xp)+' — '+rank(lvl(S.xp)));save();
+ msgs.forEach((m,i)=>setTimeout(()=>toast(m),900+i*2200))}
+async function mkCertId(k){const h=await sha(S.nick+'|'+k+'|'+S.certs[k].date+'|'+(UID||'local'));S.certs[k].id=('CGX-'+h.slice(0,4)+'-'+h.slice(4,8)+'-'+h.slice(8,12)).toUpperCase();save()}
+
+/* ================= ui helpers ================= */
+let tT=0;function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(tT);tT=setTimeout(()=>e.style.display='none',2600)}
+function sheet(html){$('#sheetBox').innerHTML=html;$('#sheet').classList.add('open')}
+function closeSheet(){$('#sheet').classList.remove('open')}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+async function copy(s){try{if(window.Android){Android.copy(s);toast(t('copied'));return}await navigator.clipboard.writeText(s);toast(t('copied'))}catch(e){toast('⚠')}}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const P=[...Array(120)].map(()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:4+Math.random()*6,c:Math.random()<.6?'#ffd400':'#f4ecd8',r:Math.random()*6}));
+ let f=0;(function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<90)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
+const dtag=d=>`<span class="tag ${d}">${t({e:'easy',m:'med',h:'hard'}[d])}</span>`;
+function hdr(){$('#xpChip').textContent=S.xp+' XP';$('#streakChip').textContent='🔥 '+streak();$('#lang').textContent=S.lang==='ar'?'EN':'ع';
+ document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t))}
+function ring(xp){const l=lvl(xp),a=lvlXp(l),b=lvlXp(l+1),p=(xp-a)/(b-a),C=2*Math.PI*48;
+ return `<div class="ring"><svg viewBox="0 0 112 112" width="112" height="112"><circle cx="56" cy="56" r="48" fill="none" stroke="#2a281f" stroke-width="9"/><circle cx="56" cy="56" r="48" fill="none" stroke="#ffd400" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 56 56)"/></svg><b>${l}<small>${t('level')}</small></b></div>`}
+const trackCard=tr=>{const[d,n]=trProg(tr);return `<a class="card trk" href="#t-${tr.id}"><span class="ico">${IC[tr.ic]}</span><span><b>${L(tr.title)}</b><div class="mut sm">${L(tr.desc)}</div><div class="pbar"><i style="width:${d/n*100}%"></i></div></span><span class="tag">${d}/${n}</span></a>`};
+
+/* ================= views ================= */
+let cur='home';
+const V={};
+V.home=()=>{const l=lvl(S.xp),nx=nextItem(),dl=daily();
+return `<div class="stack">
+<section class="hero">${ring(S.xp)}<div><div style="color:#a8a08c;font-size:14px">${t('welcome')}</div><h1 style="color:#f4ecd8;margin:0">${esc(S.nick)}</h1>
+<div style="color:#ffd400;font-weight:700">${rank(l)}</div><div style="font-size:13px;color:#a8a08c"><span dir="ltr">${S.xp} / ${lvlXp(l+1)} XP</span></div></div><div class="bars"></div></section>
+<div class="stats"><div class="stat"><b>${solvedN()}/${CTFS.length}</b><span>${t('solved')}</span></div><div class="stat"><b>${streak()}</b><span>${t('streak')}</span></div><div class="stat"><b>${Object.keys(S.certs).length}</b><span>${t('certs')}</span></div></div>
+${nx?`<div class="sec-h"><h2>${t('cont')}</h2></div><a class="card item" href="#i-${nx.id}" style="border:2px solid var(--y)"><span class="dot">${nx.type==='lesson'?'📘':'🚩'}</span><span><b>${L(nx.title)}</b><div class="mut sm">${L(nx.tr.title)} · ${nx.type==='lesson'?t('lesson'):t('ctf')}</div></span><span class="chip y">${t('start')}</span></a>`:''}
+<div class="sec-h"><h2>${t('daily')}</h2>${dtag(dl.d)}</div>
+<a class="card item" href="#i-${dl.id}"><span class="dot ${isDone(dl.id)?'done':''}">🚩</span><span><b>${L(dl.title)}</b><div class="mut sm">${L(dl.story).slice(0,90)}…</div></span><span class="tag">+${dl.p}</span></a>
+<div class="sec-h"><h2>${t('tracks')}</h2><a href="#paths" class="mut sm">${t('all')}</a></div>
+<div class="list">${TRACKS.map(trackCard).join('')}</div></div>`};
+V.paths=()=>`<h1>${t('tracks')}</h1><div class="list">${TRACKS.map(trackCard).join('')}</div>
+<div class="card" style="margin-top:14px;background:#121210;color:#f4ecd8;border-color:#2a281f"><div class="row"><span style="font-size:30px">👑</span><span class="grow"><b>${t('master')}</b><div style="color:#a8a08c;font-size:14px">${S.certs.master?'':t('masterD')}</div></span>${S.certs.master?`<button class="pri" data-cert="master">${t('cert')}</button>`:`<span class="chip">${ALL.filter(i=>isDone(i.id)).length}/${ALL.length}</span>`}</div></div>`;
+V.track=id=>{const tr=TRACKS.find(x=>x.id===id);if(!tr)return V.paths();const[d,n]=trProg(tr);
+return `<button class="back" data-go="paths">‹ ${t('tracks')}</button>
+<div class="row" style="margin-bottom:12px"><span class="ico" style="width:64px;height:64px">${IC[tr.ic]}</span><div class="grow"><h1 style="margin:0">${L(tr.title)}</h1><div class="mut">${L(tr.desc)}</div></div></div>
+<div class="pbar" style="height:10px"><i style="width:${d/n*100}%"></i></div><p class="mut sm">${t('progress')}: ${d} ${t('of')} ${n}</p>
+<div class="list">${tr.items.map((it,i)=>{const u=unlocked(it),dn=isDone(it.id);return `<a class="card item" ${u?`href="#i-${it.id}"`:'aria-disabled="true"'} style="${u?'':'opacity:.55'}"><span class="dot ${dn?'done':u?'':'lock'}">${dn?'✓':u?(it.type==='lesson'?'📘':i):'🔒'}</span><span><b>${L(it.title)}</b><div class="mut sm">${it.type==='lesson'?t('lesson')+' · +50':t('ctf')+' · +'+it.p}</div></span>${it.d?dtag(it.d):''}</a>`}).join('')}</div>
+${!unlocked(tr.items[1])?`<p class="mut sm">🔒 ${t('locked')}</p>`:''}
+${S.certs[tr.id]?`<div class="solved" style="margin-top:16px"><div class="row"><span style="font-size:28px">🎓</span><b class="grow">${t('certReady')}</b><button class="pri" data-cert="${tr.id}">${t('cert')}</button></div></div>`:''}`};
+
+V.item=id=>{const it=ITEMS[id];if(!it)return V.paths();if(!unlocked(it))return V.track(it.tr.id);
+ const head=`<button class="back" data-go="t-${it.tr.id}">‹ ${L(it.tr.title)}</button>`;
+ if(it.type==='lesson'){return head+`<article class="lesson"><span class="tag">${t('lesson')} · +50 XP</span><h1 style="margin-top:8px">${L(it.title)}</h1>${L(it.body).replace('<div class="layers"></div>',layersViz())}
+ <div class="card" style="margin-top:20px"><h2>${t('quiz')}</h2><div id="quiz">${it.quiz.map((q,qi)=>`<div style="margin-top:14px"><b>${qi+1}. ${L(q.q)}</b>${(Array.isArray(q.o)?q.o:L(q.o)).map((o,oi)=>`<button class="qopt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}</div>`).join('')}</div>
+ <p id="qmsg" class="mut"></p>${isDone(it.id)?`<div class="solved">✓ ${t('done')}</div>`:`<button class="pri" id="qcheck" style="width:100%">${t('check')}</button>`}</div>${nextBtn(it)}</article>`}
+ const used=S.hint[it.id]||0,dn=isDone(it.id),cost=Math.round(it.p*.2);
+ return head+`<div class="row"><span class="tag">${t('ctf')}</span>${dtag(it.d)}<span class="tag">+${it.p} ${t('pts')}</span></div>
+ <h1 style="margin-top:8px">${L(it.title)}</h1>
+ <div class="card" style="margin-bottom:14px"><b>${t('mission')}</b><p style="margin:.3em 0 0">${L(it.story)}</p></div>
+ <div id="widget"></div>
+ <div class="card" style="margin-top:14px"><h3>${t('hints')}</h3>${it.hints.map((h,i)=>i<used||dn?`<div class="hint">💡 ${esc(L(h))}</div>`:i===used?`<button class="hint" data-hint style="width:100%;text-align:start">💡 ${t('showHint')} <span class="mut sm">(${t('hintCost',{n:cost})})</span></button>`:`<div class="hint mut">🔒</div>`).join('')}</div>
+ <div class="card" style="margin-top:14px">${dn?`<div class="solved"><b>✓ ${t('solvedOn')}</b> · ${t('earned')} ${S.done[it.id].p} ${t('pts')}</div>`:`<label for="flag"><b>${t('flag')}</b></label><form class="flagbox" id="flagf" style="margin-top:6px"><input id="flag" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('flagPh')}"><button class="pri">${t('submit')}</button></form><p id="fmsg" class="sm mut" style="margin:.5em 0 0">${t('fmt')}</p>`}</div>${nextBtn(it)}`};
+const nextBtn=it=>{const a=it.tr.items,i=a.indexOf(it),n=a[i+1];return n&&isDone(it.id)?`<a href="#i-${n.id}" class="card item" style="margin-top:14px"><span class="dot">→</span><span><b>${t('next')}: ${L(n.title)}</b></span><span></span></a>`:''};
+const layersViz=()=>{const ls=S.lang==='ar'?[['التطبيق','HTTP · DNS · FTP · SSH',100],['النقل','TCP · UDP — البورتات',80],['الإنترنت','IP — العناوين',60],['الربط','Ethernet · Wi-Fi',40]]:[['Application','HTTP · DNS · FTP · SSH',100],['Transport','TCP · UDP — ports',80],['Internet','IP — addresses',60],['Link','Ethernet · Wi-Fi',40]];return ls.map(l=>`<div class="layer"><b>${l[0]}</b><i style="width:${l[2]}%">${l[1]}</i></div>`).join('')};
+
+V.tools=()=>`<h1>${t('toolsT')}</h1><p class="mut">${t('toolsD')}</p>
+<div class="card stack"><label for="tin"><b>${t('input')}</b></label><textarea id="tin" class="mono" spellcheck="false" placeholder="CAC{...}"></textarea>
+<div class="row" id="tops">${[['b64d','Base64 ↓'],['b64e','Base64 ↑'],['hexd','Hex ↓'],['hexe','Hex ↑'],['rot13','ROT13'],['caesar','Caesar'],['urld','URL ↓'],['urle','URL ↑'],['bin','Binary ↓'],['rev','Reverse'],['sha','SHA-256'],['jwt','JWT decode']].map(o=>`<button data-op="${o[0]}">${o[1]}</button>`).join('')}</div>
+<div class="row"><label for="tsh" class="sm">${t('shift')}</label><input id="tsh" type="number" value="3" style="width:90px"></div>
+<label for="tout"><b>${t('output')}</b></label><textarea id="tout" class="mono" readonly></textarea>
+<div class="row"><button id="tuse">${t('useOut')}</button><button id="tcopy">${t('copy')}</button></div></div>`;
+
+V.board=()=>{const me=UID;let body;
+ if(!DB)body=`<div class="card mut">${t('boardOff')}</div>`;else if(!BOARD)body=`<div class="card mut">${t('loading')}</div>`;else if(!BOARD.length)body=`<div class="card mut">${t('empty')}</div>`;
+ else body=`<div class="card lb" style="padding:6px"><table><thead><tr><th>#</th><th>${t('nick')}</th><th>${t('level')}</th><th>🚩</th><th>XP</th></tr></thead><tbody>${BOARD.map((r,i)=>`<tr class="${r.id===me?'me':''}"><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td><b>${esc(r.nick)}</b>${r.id===me?` <span class="tag">${t('you')}</span>`:''}</td><td>${lvl(+r.xp||0)}</td><td>${+r.solved||0}</td><td>${+r.xp||0}</td></tr>`).join('')}</tbody></table></div>`;
+ return `<h1>${t('boardT')}</h1>${DB?`<p class="mut">${t('boardD')}</p>`:''}${body}
+ <div class="card" style="margin-top:16px"><h3>${t('verifyT')}</h3><form id="vf" class="flagbox"><input id="vid" class="mono" placeholder="CGX-XXXX-XXXX-XXXX" autocapitalize="characters"><button class="pri">${t('verify')}</button></form><div id="vres" style="margin-top:10px"></div></div>`};
+
+V.me=()=>`<h1>${t('meT')}</h1>
+<div class="card stack"><label for="nk"><b>${t('nick')}</b> <span class="mut sm">· ${t('appear')}</span></label><form id="nkf" class="flagbox"><input id="nk" maxlength="24" value="${esc(S.nick)}"><button class="pri">${t('save')}</button></form>
+<div class="sm mut">${syncState==='synced'?'☁️ '+t('synced'):'💾 '+t('local')}</div></div>
+<div class="sec-h"><h2>${t('certs')}</h2></div>
+<div class="list">${Object.keys(S.certs).length?Object.entries(S.certs).map(([k,c])=>`<div class="card row"><span style="font-size:26px">🎓</span><span class="grow"><b>${k==='master'?t('master'):L(TRACKS.find(x=>x.id===k).title)}</b><div class="mut sm mono">${esc(c.id)} · ${c.date}</div></span><button data-cert="${k}">${t('open')}</button></div>`).join(''):`<div class="card mut">—</div>`}</div>
+<div class="sec-h"><h2>${t('badgesT')}</h2><span class="mut sm">${Object.keys(S.badges).length}/${BADGES.length}</span></div>
+<div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges[b.id]?'on':''}"><div class="b">${b.e}</div>${L(b.n)}</div>`).join('')}</div>
+<div class="card stack" style="margin-top:18px"><h3>${t('exportT')}</h3><p class="mut sm" style="margin:0">${t('exportD')}</p><textarea id="bk" class="mono" spellcheck="false">${esc(b64e(JSON.stringify(S)))}</textarea><div class="row"><button id="bkc">${t('copy')}</button><button id="bki">${t('importB')}</button></div></div>
+<button id="rst" style="margin-top:14px;width:100%;color:var(--bad)">${t('reset')}</button>`;
+
+/* ================= router ================= */
+function route(){if(!S.nick){onboard();return}const h=(location.hash||'#home').slice(1);let html;
+ if(h.startsWith('t-')){cur='paths';html=V.track(h.slice(2))}else if(h.startsWith('i-')){cur='paths';html=V.item(h.slice(2))}else{cur=V[h]?h:'home';html=V[cur]()}
+ $('#view').innerHTML=html;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===cur));hdr();
+ if(h.startsWith('i-'))bindItem(ITEMS[h.slice(2)]);window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('#brand').onclick=()=>location.hash='home';
+$('#lang').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';save();route()};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+ const c=e.target.closest('[data-cert]');if(c){showCert(c.dataset.cert);return}
+ const op=e.target.closest('[data-op]');if(op){runOp(op.dataset.op);return}
+ if(e.target.id==='tuse'){$('#tin').value=$('#tout').value}
+ if(e.target.id==='tcopy')copy($('#tout').value);
+ if(e.target.id==='bkc')copy($('#bk').value);
+ if(e.target.id==='bki'){try{const o=JSON.parse(b64d($('#bk').value.trim()));if(typeof o.xp!=='number')throw 0;S=Object.assign(fresh(),o);save();route();toast('✓')}catch(x){toast('⚠')}}
+ if(e.target.id==='rst')sheet(`<h2>${t('reset')}</h2><p>${t('resetQ')}</p><div class="row"><button class="pri" id="rsty" style="background:var(--bad);border-color:var(--bad);color:#fff">${t('yes')}</button><button>${t('no')}</button></div>`);
+ if(e.target.id==='rsty'){const l=S.lang,n=S.nick;S=fresh();S.lang=l;S.nick=n;save();closeSheet();route()}
+ if(e.target.closest('#sheetBox')&&e.target.textContent===t('no'))closeSheet();
+ if(e.target.id==='shx')closeSheet()});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ if(f.id==='nkf'){const v=$('#nk').value.trim();if(v){S.nick=v;save();toast('✓')}}
+ if(f.id==='vf'){const v=$('#vid').value.trim().toUpperCase();const out=$('#vres');let hit=null;
+  for(const[k,c]of Object.entries(S.certs))if(c.id===v)hit={nick:S.nick,k,date:c.date};
+  if(!hit&&BOARD)for(const r of BOARD)for(const s of(r.certs||[])){const[id,k,d]=String(s).split(':');if(id===v)hit={nick:r.nick,k,date:d}}
+  out.innerHTML='';const box=document.createElement('div');box.className=hit?'solved':'hint';
+  if(hit){const tn=hit.k==='master'?t('master'):L(TRACKS.find(x=>x.id===hit.k)?.title);box.innerHTML='<b>✓ '+t('valid')+'</b><div></div>';box.lastChild.textContent=hit.nick+' — '+tn+' — '+hit.date}else box.textContent='✗ '+t('invalid');out.append(box)}
+});
+
+/* ================= onboarding ================= */
+function onboard(){$('#view').innerHTML=`<section style="background:#121210;color:#f4ecd8;border-radius:24px;padding:24px 20px;margin-top:8px;position:relative;overflow:hidden">
+<svg viewBox="0 0 320 150" width="100%" aria-hidden="true" style="display:block;margin-bottom:12px">
+<rect x="0" y="0" width="320" height="150" fill="#121210"/>${[...Array(9)].map((_,i)=>`<rect x="${20+i*32}" y="${110-((i*37)%60)}" width="10" height="10" fill="#ffd400" opacity="${.3+((i*13)%7)/10}"/>`).join('')}
+<path d="M110 140V70a50 50 0 0 1 100 0v70" fill="none" stroke="#f4ecd8" stroke-width="8"/><rect x="150" y="84" width="20" height="20" fill="#ffd400"/><rect x="150" y="110" width="20" height="20" fill="#ffd400"/>
+<text x="160" y="40" style="direction:ltr;unicode-bidi:embed" fill="#ffd400" font-family="JetBrains Mono" font-size="14" text-anchor="middle">PNP{...}</text></svg>
+<h1 style="color:#f4ecd8">${t('obT')}</h1><p style="color:#c9c1aa">${t('obD')}</p>
+<form id="obf" class="stack"><label for="obn" style="font-size:14px;color:#a8a08c">${t('obNick')}</label><input id="obn" maxlength="24" required style="background:#1f1d14;border-color:#3a372b;color:#f4ecd8">
+<div class="row"><button type="button" id="obl" style="background:#1f1d14;border-color:#3a372b;color:#f4ecd8">${S.lang==='ar'?'English':'العربية'}</button><button class="pri grow">${t('go')}</button></div></form></section>`;
+ hdr();$('#obl').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';onboard()};
+ $('#obf').onsubmit=e=>{e.preventDefault();const v=$('#obn').value.trim();if(!v)return;S.nick=v;if(!S.days.includes(today()))S.days.push(today());save();location.hash='home';route()}}
+
+/* ================= item binding ================= */
+function bindItem(it){if(!it||!unlocked(it))return;
+ if(it.type==='lesson'){const pick={};document.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{if(isDone(it.id))return;const q=b.dataset.q;pick[q]=+b.dataset.o;document.querySelectorAll(`.qopt[data-q="${q}"]`).forEach(x=>x.classList.remove('ok','no','sel'));b.classList.add('sel')});
+  const ck=$('#qcheck');if(ck)ck.onclick=()=>{let all=true;it.quiz.forEach((q,qi)=>{document.querySelectorAll(`.qopt[data-q="${qi}"]`).forEach(x=>{x.classList.remove('ok','no','sel');const oi=+x.dataset.o;if(oi===q.a&&pick[qi]===oi)x.classList.add('ok');else if(pick[qi]===oi)x.classList.add('no')});if(pick[qi]!==q.a)all=false});
+   if(all){award(it.id,50);confetti();toast(t('passQuiz'));setTimeout(route,1400)}else{$('#qmsg').textContent=t('failQuiz')}};return}
+ const w=$('#widget');(W[it.kind]||(()=>{}))(w,it);
+ const hb=document.querySelector('[data-hint]');if(hb)hb.onclick=()=>{S.hint[it.id]=(S.hint[it.id]||0)+1;save();route()};
+ const ff=$('#flagf');if(ff)ff.onsubmit=async e=>{e.preventDefault();e.stopPropagation();const v=$('#flag').value.trim();if(!v)return;
+  const ok=(await sha(v.toLowerCase()))===it.h;
+  if(ok){const pts=Math.max(Math.round(it.p*.3),it.p-(S.hint[it.id]||0)*Math.round(it.p*.2));award(it.id,pts);confetti();try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(x){}toast(t('right')+' +'+pts);setTimeout(route,1200)}
+  else{ff.classList.remove('shake');void ff.offsetWidth;ff.classList.add('shake');$('#fmsg').textContent=/^pnp\{.+\}$/i.test(v)?t('wrong'):t('fmt');$('#fmsg').style.color='var(--bad)'}}}
+
+/* ================= widgets ================= */
+const W={};
+W.term=(el,it)=>{const cfg=TERM[it.id];const fs=cfg.files;let cwd=HOME;const hist=[];let hi=0;
+ el.innerHTML=`<div class="term"><div class="bar"><i></i><i></i><i></i><span style="margin-inline-start:8px">student@${cfg.host}</span></div><div class="out" id="tout2"></div><div class="ln"><span class="ps" id="ps"></span><input id="tcmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command"></div><div class="chips">${cfg.chips.map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;
+ const out=$('#tout2'),inp=$('#tcmd'),ps=$('#ps');const prompt=()=>ps.textContent='student@'+cfg.host+':'+(cwd.replace(HOME,'~')||'/')+'$';
+ const print=(s,cls)=>{const d=document.createElement('div');if(cls)d.className=cls;d.textContent=s;out.append(d);out.scrollTop=out.scrollHeight};
+ const norm=p=>{if(!p||p==='~')return HOME;if(p.startsWith('~/'))p=HOME+p.slice(1);if(!p.startsWith('/'))p=cwd+'/'+p;const o=[];for(const s of p.split('/')){if(!s||s==='.')continue;if(s==='..')o.pop();else o.push(s)}return'/'+o.join('/')};
+ const isDir=p=>p==='/'||Object.keys(fs).some(k=>k.startsWith(p+'/'));
+ const kids=p=>{const pre=p==='/'?'/':p+'/';const s=new Set();for(const k of Object.keys(fs))if(k.startsWith(pre))s.add(k.slice(pre.length).split('/')[0]);return[...s].sort()};
+ const read=(f,stdin)=>{if(f==null)return stdin??'';const p=norm(f);if(fs[p]!=null)return fs[p];if(isDir(p))throw f+': Is a directory';throw f+': No such file or directory'};
+ const C={
+  help:()=>'Commands: ls [-a] [-l]  cd  pwd  cat  grep [-i] [-v] [-c]  head/tail [-n N]\n          base64 -d  strings  file  find  wc -l  echo  whoami  history  clear\n'+(cfg.cmds?'Network:  '+Object.keys(cfg.cmds).join('  ')+'\n':'')+'Pipes work:  cat file | grep word',
+  pwd:()=>cwd,whoami:()=>'student',id:()=>'uid=1000(student) gid=1000(student)',uname:()=>'Linux '+cfg.host+' 6.8.0-gatex x86_64 GNU/Linux',
+  history:()=>hist.map((h,i)=>String(i+1).padStart(4)+'  '+h).join('\n'),
+  echo:a=>a.join(' '),
+  ls:a=>{const fl=a.filter(x=>x.startsWith('-')).join('');const tg=a.find(x=>!x.startsWith('-'));const p=norm(tg||'.');if(fs[p]!=null)return tg;if(!isDir(p))throw"ls: cannot access '"+tg+"': No such file or directory";
+   let k=kids(p);if(!fl.includes('a'))k=k.filter(x=>!x.startsWith('.'));else k=['.','..',...k];
+   if(fl.includes('l'))return'total '+k.length+'\n'+k.map(n=>{const fp=p.replace(/\/$/,'')+'/'+n;const d=n==='.'||n==='..'||isDir(fp);const sz=d?4096:(fs[fp]||'').length;return(d?'drwxr-xr-x':'-rw-r--r--')+' 1 student student '+String(sz).padStart(6)+' Dec 15 03:12 '+n}).join('\n');return k.join('  ')},
+  cd:a=>{const p=norm(a[0]);if(!isDir(p))throw'cd: '+(a[0]||'')+': No such file or directory';cwd=p;prompt();return''},
+  cat:(a,i)=>a.length?a.map(f=>read(f)).join('\n'):i??'',
+  head:(a,i)=>{let n=10,f;for(let k=0;k<a.length;k++){if(a[k]==='-n')n=+a[++k];else f=a[k]}return read(f,i).split('\n').slice(0,n).join('\n')},
+  tail:(a,i)=>{let n=10,f;for(let k=0;k<a.length;k++){if(a[k]==='-n')n=+a[++k];else f=a[k]}return read(f,i).split('\n').slice(-n).join('\n')},
+  grep:(a,i)=>{const fl=a.filter(x=>/^-[ivc]+$/.test(x)).join('');const r=a.filter(x=>!/^-[ivc]+$/.test(x));const pat=r[0];if(pat==null)throw'Usage: grep [-i] PATTERN [FILE]';
+   const ci=fl.includes('i');const m=l=>ci?l.toLowerCase().includes(pat.toLowerCase()):l.includes(pat);const ls=read(r[1],i).split('\n').filter(l=>fl.includes('v')?!m(l):m(l));return fl.includes('c')?String(ls.length):ls.join('\n')},
+  wc:(a,i)=>{const f=a.find(x=>!x.startsWith('-'));const s=read(f,i);return String(s.split('\n').length)+(f?' '+f:'')},
+  base64:(a,i)=>{const f=a.find(x=>!x.startsWith('-'));const s=read(f,i);if(a.includes('-d')||a.includes('--decode')){try{return b64d(s.trim())}catch(e){throw'base64: invalid input'}}return b64e(s)},
+  strings:(a,i)=>(read(a.find(x=>!x.startsWith('-')),i).match(/[\x20-\x7e]{4,}/g)||[]).join('\n'),
+  file:a=>a.map(f=>{const p=norm(f);if(isDir(p))return f+': directory';const s=fs[p];if(s==null)return f+': cannot open';return f+': '+(/[^\x09\x0a\x20-\x7e]/.test(s)?'ELF 32-bit LSB executable, ARM, stripped (data)':/^[A-Za-z0-9+/=]+$/.test(s.trim())?'ASCII text, base64-like':'ASCII text')}).join('\n'),
+  find:a=>{const st=norm(a[0]&&!a[0].startsWith('-')?a[0]:'.');const ni=a.indexOf('-name');const pat=ni>=0?a[ni+1]:null;const re=pat?new RegExp('^'+pat.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\?/g,'.')+'$'):null;
+   return Object.keys(fs).filter(k=>k.startsWith(st==='/'?'/':st+'/')).filter(k=>!re||re.test(k.split('/').pop())).map(k=>st===cwd?'.'+k.slice(cwd.length):k).join('\n')},
+  ...(cfg.cmds||{})};
+ const tok=s=>{const o=[];let c='',q=null;for(const ch of s){if(q){if(ch===q)q=null;else c+=ch}else if(ch==='"'||ch==="'")q=ch;else if(/\s/.test(ch)){if(c){o.push(c);c=''}}else c+=ch}if(c)o.push(c);return o};
+ const run=line=>{line=line.trim();if(!line)return;hist.push(line);hi=hist.length;print(ps.textContent+' '+line,'y');
+  if(line==='clear'){out.innerHTML='';return}
+  let data;try{for(const part of line.split('|')){const[cmd,...a]=tok(part);if(!cmd)continue;const fn=C[cmd];if(!fn)throw cmd+': command not found';data=fn(a,data)}if(data)print(data)}catch(e){print(String(e),'r')}};
+ prompt();print(S.lang==='ar'?'اكتب help لعرض الأوامر. الأزرار تحت بتكتب الأوامر عنك.':'Type help for commands. The buttons below type for you.','c');
+ inp.onkeydown=e=>{if(e.key==='Enter'){run(inp.value);inp.value=''}else if(e.key==='ArrowUp'){hi=Math.max(0,hi-1);inp.value=hist[hi]||'';e.preventDefault()}else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||''}};
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{run(b.dataset.c)});
+ el.querySelector('.out').onclick=()=>inp.focus()};
+
+W.packets=(el)=>{const P=[
+['10.0.0.23','10.0.0.1','ARP',42,'Who has 10.0.0.1? Tell 10.0.0.23',''],
+['10.0.0.23','10.0.0.1','DNS',74,'Standard query A backup.nileshop.local','backup.nileshop.local'],
+['10.0.0.1','10.0.0.23','DNS',90,'Standard query response A 10.0.0.40','backup.nileshop.local A 10.0.0.40'],
+['10.0.0.23','172.217.19.78','TLSv1.3',583,'Client Hello (SNI=www.google.com)','\x16\x03\x01\x02\x00\x01\x00\x01\xfcwww.google.com'],
+['172.217.19.78','10.0.0.23','TLSv1.3',1460,'Application Data','\x17\x03\x03\x05\xa7\x8e\x3f\xc2\x91\x0b\x77\xd4\x1e\xaa'],
+['10.0.0.23','10.0.0.40','TCP',66,'51544 → 21 [SYN]',''],
+['10.0.0.40','10.0.0.23','TCP',66,'21 → 51544 [SYN, ACK]',''],
+['10.0.0.23','10.0.0.40','TCP',54,'51544 → 21 [ACK]',''],
+['10.0.0.40','10.0.0.23','FTP',86,'Response: 220 ProFTPD Server (NileShop Backup)','220 ProFTPD Server (NileShop Backup)\r\n'],
+['10.0.0.23','10.0.0.40','FTP',67,'Request: USER backup','USER backup\r\n'],
+['10.0.0.40','10.0.0.23','FTP',88,'Response: 331 Password required for backup','331 Password required for backup\r\n'],
+['10.0.0.23','10.0.0.40','FTP',80,'Request: PASS ••••••••','PASS PNP{cl34r_t3xt_k1ll5}\r\n'],
+['10.0.0.40','10.0.0.23','FTP',75,'Response: 230 User backup logged in','230 User backup logged in\r\n'],
+['10.0.0.23','10.0.0.40','FTP',68,'Request: RETR db_2026.sql','RETR db_2026.sql\r\n'],
+['10.0.0.23','10.0.0.80','HTTP',412,'GET /index.html HTTP/1.1','GET /index.html HTTP/1.1\r\nHost: intranet\r\n'],
+['10.0.0.23','10.0.0.12','SSH',150,'Client: Encrypted packet (len=96)','\x00\x00\x00\x5c\x0a\x9f\x33\xe1\xc4\x7b\x52\x08\xd9'],
+].map((p,i)=>({no:i+1,time:(i*0.137).toFixed(3),src:p[0],dst:p[1],proto:p[2],len:p[3],info:p[4],data:p[5],port:/21/.test(p[4])||p[2]==='FTP'?21:p[2]==='HTTP'?80:p[2]==='DNS'?53:p[2]==='SSH'?22:p[2].startsWith('TLS')?443:0}));
+ el.innerHTML=`<div class="pk"><input id="pf" placeholder="${t('filter')}" autocapitalize="off" spellcheck="false"><div class="tbl"><table><thead><tr><th>No.</th><th>Proto</th><th>Info</th><th>Source</th><th>Destination</th><th>Len</th><th>Time</th></tr></thead><tbody id="pb"></tbody></table></div><div class="dump" id="pd">${t('tapPk')}</div></div>`;
+ const draw=()=>{const f=$('#pf').value.trim().toLowerCase();const m=f.match(/^(?:tcp\.)?port\s*==\s*(\d+)$/);
+  const rows=P.filter(p=>!f||(m?p.port==+m[1]:(p.proto.toLowerCase().startsWith(f)||(p.src+p.dst+p.info).toLowerCase().includes(f))));
+  $('#pb').innerHTML=rows.map(p=>`<tr data-n="${p.no}"><td>${p.no}</td><td>${p.proto}</td><td>${esc(p.info)}</td><td>${p.src}</td><td>${p.dst}</td><td>${p.len}</td><td>${p.time}</td></tr>`).join('')};
+ $('#pf').oninput=draw;draw();
+ $('#pb').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;el.querySelectorAll('#pb tr').forEach(r=>r.classList.toggle('sel',r===tr));const p=P[tr.dataset.n-1];const d=p.data;
+  if(!d){$('#pd').textContent='(no payload — TCP handshake only)';return}let s='';for(let i=0;i<d.length;i+=16){const ch=d.slice(i,i+16);s+=i.toString(16).padStart(4,'0')+'  '+[...ch].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join(' ').padEnd(48)+'  '+[...ch].map(c=>/[\x20-\x7e]/.test(c)?c:'.').join('')+'\n'}$('#pd').textContent=s}};
+
+W.browser=(el)=>{const host='http://nileshop.local';
+ const pages={'/':{src:'<!DOCTYPE html>\n<html>\n<head><title>NileShop</title></head>\n<body>\n  <h1>NileShop</h1>\n  <p>Coming soon — the best of Egypt, delivered.</p>\n  <!-- dev note: hide staging stuff via robots.txt before launch! -->\n</body>\n</html>',html:'<h1 style="margin:0 0 8px">NileShop</h1><p>Coming soon — the best of Egypt, delivered.</p><p style="color:#888">© 2026 NileShop</p>'},
+ '/robots.txt':{txt:'User-agent: *\nDisallow: /admin-panel/\nDisallow: /backup-2026/'},
+ '/admin-panel/':{html:'<h1>403 Forbidden</h1><p>You don\'t have permission to access this resource.</p>',code:403},
+ '/backup-2026/':{html:'<h1>Index of /backup-2026/</h1><pre><a href="#" data-u="/backup-2026/db_dump.sql.gz">db_dump.sql.gz</a>      12-Dec-2026  4.1M\n<a href="#" data-u="/backup-2026/flag.txt">flag.txt</a>            12-Dec-2026    25</pre>'},
+ '/backup-2026/flag.txt':{txt:'PNP{r0b0ts_t3ll_s3cr3ts}'},
+ '/backup-2026/db_dump.sql.gz':{txt:'(binary file — 4.1 MB, download not available in simulator)'}};
+ el.innerHTML=`<div class="brw"><form class="url" id="uf"><input id="uu" value="${host}/" autocapitalize="off" spellcheck="false"><button>Go</button></form><div class="pg" id="pg"></div><div style="padding:8px;border-top:1px solid #ddd;background:#f4f2ea"><button id="vs" style="background:#fff;border-color:#ccc;color:#1a1a1a;min-height:38px">${t('viewSrc')}</button></div></div>`;
+ let path='/',src=false;
+ const show=()=>{const p=pages[path]||pages[path+'/'];const pg=$('#pg');$('#uu').value=(src?'view-source:':'')+host+path;
+  if(!p){pg.innerHTML='<h1>404 Not Found</h1><p>The requested URL was not found on this server.</p>';return}
+  if(src){pg.innerHTML='<pre></pre>';pg.firstChild.textContent=p.src||p.txt||p.html;return}
+  if(p.txt!=null){pg.innerHTML='<pre></pre>';pg.firstChild.textContent=p.txt}else pg.innerHTML=p.html};
+ $('#uf').onsubmit=e=>{e.preventDefault();e.stopPropagation();let v=$('#uu').value.trim();src=v.startsWith('view-source:');v=v.replace(/^view-source:/,'').replace(/^https?:\/\/[^/]+/,'');path=v.startsWith('/')?v:'/'+v;show()};
+ $('#vs').onclick=()=>{src=!src;show()};
+ $('#pg').onclick=e=>{const a=e.target.closest('[data-u]');if(a){e.preventDefault();path=a.dataset.u;src=false;show()}};show()};
+
+W.sqli=(el)=>{el.innerHTML=`<div class="card stack"><div style="text-align:center;font-weight:700">🔐 NileShop Admin</div>
+<label for="su">${t('user')}</label><input id="su" class="mono" autocapitalize="off" spellcheck="false"><label for="sp">${t('pass')}</label><input id="sp" class="mono" type="text" autocapitalize="off" spellcheck="false">
+<div class="sm mut">${t('liveQ')}</div><div class="sqlq" id="sq"></div><button class="pri" id="sl">${t('login')}</button><div id="sr"></div></div>`;
+ const q=()=>`SELECT * FROM users WHERE username = '${$('#su').value}' AND password = '${$('#sp').value}'`;
+ const hl=s=>{const i=s.search(/--|#/);const a=i>=0?s.slice(0,i):s,b=i>=0?s.slice(i):'';return esc(a).replace(/\b(SELECT|FROM|WHERE|AND|OR|users)\b/gi,'<span class="k">$1</span>').replace(/&#39;[^&]*?&#39;/g,m=>'<span class="s">'+m+'</span>')+(b?'<span class="cm">'+esc(b)+'</span>':'')};
+ const upd=()=>$('#sq').innerHTML=hl(q());$('#su').oninput=upd;$('#sp').oninput=upd;upd();
+ $('#sl').onclick=()=>{const full=q();const i=full.search(/--|#/);const eff=i>=0?full.slice(0,i):full;const r=$('#sr');r.className='resp';
+  const quotes=(eff.match(/'/g)||[]).length;
+  if(quotes%2){r.classList.add('bad');r.textContent="ERROR 1064 (42000): You have an error in your SQL syntax near '"+eff.slice(-20)+"'";return}
+  const taut=/\bor\b\s*(('[^']*')|\d+|true)\s*(=\s*(('[^']*')|\d+))?/i.exec(eff);
+  const pw=eff.search(/AND password = /i);const seg=pw>=0?eff.slice(pw):eff;let okTaut=false;if(taut){const m=/\bor\b\s*('?)([^'\s=]*)\1\s*=\s*('?)([^'\s]*)\3/i.exec(seg);okTaut=/\bor\b\s*true\b/i.test(seg)||!!(m&&m[2]===m[4])}
+  const adminOnly=/username = 'admin'\s*$/i.test(eff.trim())||/username = 'admin'\s*(;)?\s*$/i.test(eff.trim());
+  if(okTaut||adminOnly){r.textContent='✓ 1 row(s) returned\nid | username | role\n 1 | admin    | superuser\n\nWelcome back, admin!\nSecret config: FLAG=PNP{0r_1_3qu4ls_1}'}else{r.classList.add('bad');r.textContent='0 row(s) returned — Invalid username or password'}}};
+
+W.xss=(el)=>{const posts=[{n:'Mona',m:'Great shop, fast delivery!'},{n:'Karim',m:'When is the launch?'}];
+ el.innerHTML=`<div class="card stack"><b>📖 NileShop Guestbook</b><div id="xl" class="list"></div><label for="xm">Comment</label><textarea id="xm" class="mono" spellcheck="false" autocapitalize="off"></textarea><button class="pri" id="xp">${t('post')}</button><div id="xr"></div></div>`;
+ const draw=()=>{$('#xl').innerHTML='';posts.forEach(p=>{const d=document.createElement('div');d.className='hint';const b=document.createElement('b');b.textContent=p.n+': ';const s=document.createElement('span');s.className='mono';s.style.direction='ltr';s.textContent=p.m;d.append(b,s);$('#xl').append(d)})};draw();
+ $('#xp').onclick=()=>{const m=$('#xm').value.trim();if(!m)return;posts.push({n:S.nick,m});draw();$('#xm').value='';const r=$('#xr');r.className='resp';
+  if(/<\s*script\b|\bon[a-z]+\s*=|javascript\s*:|<\s*(svg|iframe|img|body|details|video|audio)\b[^>]*\bon/i.test(m)){r.textContent='[admin-bot] reviewing new comment...\n[admin-bot] ⚠ payload executed in admin browser!\n[attacker-log] GET /steal?c=session=9f8e7d6c; flag=PNP{x55_st0l3_th3_c00k13}\n\n(Simulated — real XSS would run JavaScript. Fix: output encoding + HttpOnly cookies.)'}
+  else if(/<[a-z]/i.test(m)){r.textContent='[admin-bot] HTML rendered, but no script ran. Try an event handler or a script tag.'}
+  else r.textContent='[admin-bot] comment reviewed. Nothing interesting.'}};
+
+W.jwt=(el)=>{const H0={alg:'HS256',typ:'JWT'},P0={user:'guest',role:'user',iat:1765000000};const SIG='kQ3vR8yX2nL5pW7tZ0aB4cD6eF9gH1jM3oS5uV8xY0';
+ const tok0=b64ue(JSON.stringify(H0))+'.'+b64ue(JSON.stringify(P0))+'.'+SIG;
+ el.innerHTML=`<div class="card stack"><div><b>Your token</b><div class="resp" style="margin-top:6px">${tok0}</div></div>
+<div class="row" style="gap:8px"><div class="grow"><label for="jh" class="sm">${t('header')}</label><textarea id="jh" class="mono" style="min-height:70px">${esc(JSON.stringify(H0))}</textarea></div></div>
+<div><label for="jp" class="sm">${t('payload')}</label><textarea id="jp" class="mono" style="min-height:70px">${esc(JSON.stringify(P0))}</textarea></div>
+<div><label for="js" class="sm">Signature</label><input id="js" class="mono" value="${SIG}"></div>
+<button id="jb">${t('build')} ↓</button>
+<div><label for="jt" class="sm">Authorization: Bearer</label><textarea id="jt" class="mono" spellcheck="false">${tok0}</textarea></div>
+<button class="pri" id="jsend">${t('sendTok')}</button><div id="jr"></div></div>`;
+ $('#jb').onclick=()=>{try{const h=JSON.parse($('#jh').value),p=JSON.parse($('#jp').value);$('#jt').value=b64ue(JSON.stringify(h))+'.'+b64ue(JSON.stringify(p))+'.'+$('#js').value.trim()}catch(e){toast('JSON ⚠')}};
+ $('#jsend').onclick=()=>{const r=$('#jr');r.className='resp';const v=$('#jt').value.trim();const[a,b,c='']=v.split('.');let h,p;
+  try{h=JSON.parse(b64ud(a));p=JSON.parse(b64ud(b))}catch(e){r.classList.add('bad');r.textContent='HTTP/1.1 400 Bad Request\n{"error":"malformed token"}';return}
+  let valid=false;const alg=String(h.alg||'').toLowerCase();
+  if(alg==='none')valid=true;else if(alg==='hs256')valid=(a===tok0.split('.')[0]&&b===tok0.split('.')[1]&&c===SIG);
+  if(!valid){r.classList.add('bad');r.textContent='HTTP/1.1 401 Unauthorized\n{"error":"invalid signature"}';return}
+  if(p.role!=='admin'){r.classList.add('bad');r.textContent='HTTP/1.1 403 Forbidden\n{"error":"admins only","you":"'+String(p.user)+'","role":"'+String(p.role)+'"}';return}
+  r.textContent='HTTP/1.1 200 OK\n{"panel":"admin","message":"Welcome '+String(p.user)+'","flag":"PNP{alg_n0n3_1s_d4ng3r0us}"}'}};
+
+W.cipher=(el,it)=>{el.innerHTML=`<div class="resp" style="font-size:16px;text-align:center;padding:18px">${esc(it.data)}</div><div class="row" style="margin-top:10px"><button id="cc">${t('copy')}</button><a href="#tools" class="chip" id="ct">🛠 ${t('nTools')}</a></div>`;
+ $('#cc').onclick=()=>copy(it.data);$('#ct').onclick=()=>{try{sessionStorage.setItem('cgx.tin',it.data)}catch(e){}}};
+
+W.crack=(el,it)=>{const wl='password\n123456\nqwerty\nletmein\ndragon\nmonkey\nfootball\niloveyou\nadmin\nwelcome\nsunshine\nprincess\nshadow\nmaster\ncairo2026';
+ el.innerHTML=`<div class="card stack"><div><b>SHA-256</b><div class="resp" style="margin-top:6px">${it.data}</div></div><label for="cw"><b>Wordlist</b></label><textarea id="cw" class="mono" style="min-height:140px">${wl}</textarea>
+<label class="row" style="gap:8px"><input type="checkbox" id="cd" style="width:22px;height:22px"> ${t('addDigits')}</label><button class="pri" id="cr">${t('run')}</button><div class="resp" id="co">ready.</div></div>`;
+ $('#cr').onclick=async()=>{const words=$('#cw').value.split('\n').map(x=>x.trim()).filter(Boolean);const cands=[];for(const w of words){cands.push(w);if($('#cd').checked)for(let i=0;i<100;i++)cands.push(w+String(i).padStart(2,'0'))}
+  const o=$('#co');o.className='resp';$('#cr').disabled=true;let n=0;
+  for(const c of cands){n++;if((await sha(c))===it.data){o.textContent=n+' '+t('attempts')+'\n✓ '+t('found')+': '+c+'\n→ PNP{'+c+'}';$('#cr').disabled=false;return}if(n%50===0){o.textContent=n+' / '+cands.length+' '+t('attempts')+'…  '+c;await new Promise(r=>setTimeout(r))}}
+  o.classList.add('bad');o.textContent=n+' '+t('attempts')+'\n✗ '+t('notFound');$('#cr').disabled=false}};
+
+W.exif=(el)=>{const rows=[['File','IMG_20260314_174209.jpg'],['Make','samsung'],['Model','SM-S928B'],['DateTimeOriginal','2026:03:14 17:42:09'],['ExposureTime','1/640'],['FNumber','f/1.7'],['ISO','50'],['GPSLatitudeRef','N'],['GPSLatitude','31 deg 12\' 32.0"'],['GPSLongitudeRef','E'],['GPSLongitude','29 deg 54\' 33.0"'],['GPSAltitude','7 m'],['Software','S928BXXU2AXC1']];
+ el.innerHTML=`<div class="photo"><svg viewBox="0 0 400 240" width="100%" style="display:block" role="img" aria-label="photo">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b267"/><stop offset="1" stop-color="#f4ecd8"/></linearGradient></defs>
+<rect width="400" height="240" fill="url(#sk)"/><circle cx="320" cy="70" r="26" fill="#ffd400"/>
+<rect y="170" width="400" height="70" fill="#2a6f97"/><path d="M0 180q50-8 100 0t100 0 100 0 100 0" stroke="#9ad1f0" stroke-width="3" fill="none"/>
+<path d="M60 170 L250 118 L250 170 Z" fill="#8a8172"/><path d="M60 170 L250 118" stroke="#5d574a" stroke-width="3"/>
+${[...Array(9)].map((_,i)=>`<line x1="${80+i*20}" y1="${165-i*5.5}" x2="${80+i*20}" y2="170" stroke="#5d574a" stroke-width="2"/>`).join('')}
+<rect x="270" y="140" width="60" height="30" fill="#c9c1aa"/><rect x="0" y="160" width="400" height="12" fill="#d8cfb6"/>
+<text x="10" y="232" font-family="JetBrains Mono" font-size="11" fill="#f4ecd8">IMG_20260314_174209.jpg</text></svg></div>
+<div class="card" style="margin-top:10px;padding:8px"><b style="padding:4px 6px;display:block">exiftool IMG_20260314_174209.jpg</b><table class="mono" style="font-size:13px">${rows.map(r=>`<tr><td style="color:var(--mut)">${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`};
+
+/* ================= tools ================= */
+function runOp(op){const i=$('#tin').value,o=$('#tout');const rot=(s,n)=>s.replace(/[a-z]/gi,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+n%26+26)%26+b)});
+ try{switch(op){case'b64d':o.value=b64d(i.trim());break;case'b64e':o.value=b64e(i);break;
+ case'hexd':{const h=i.replace(/[^0-9a-f]/gi,'');o.value=decodeURIComponent(h.replace(/../g,'%$&'));break}
+ case'hexe':o.value=[...new TextEncoder().encode(i)].map(b=>b.toString(16).padStart(2,'0')).join('');break;
+ case'rot13':o.value=rot(i,13);break;case'caesar':o.value=rot(i,+$('#tsh').value||0);break;
+ case'urld':o.value=decodeURIComponent(i);break;case'urle':o.value=encodeURIComponent(i);break;
+ case'bin':o.value=i.trim().split(/\s+/).map(b=>String.fromCharCode(parseInt(b,2))).join('');break;
+ case'rev':o.value=[...i].reverse().join('');break;
+ case'sha':sha(i).then(h=>o.value=h);break;
+ case'jwt':{const[a,b]=i.trim().split('.');o.value='HEADER\n'+JSON.stringify(JSON.parse(b64ud(a)),null,2)+'\n\nPAYLOAD\n'+JSON.stringify(JSON.parse(b64ud(b)),null,2);break}}}
+ catch(e){o.value='⚠ '+(S.lang==='ar'?'المدخل مش صالح للعملية دي':'Input is not valid for this operation')}}
+addEventListener('hashchange',()=>{if(location.hash==='#tools'){try{const v=sessionStorage.getItem('cgx.tin');if(v){$('#tin').value=v;sessionStorage.removeItem('cgx.tin')}}catch(e){}}});
+
+/* ================= certificate ================= */
+async function showCert(k){const c=S.certs[k];if(!c)return;if(!c.id)await mkCertId(k);
+ const title=k==='master'?t('master'):L(TRACKS.find(x=>x.id===k).title);
+ try{await document.fonts.load('700 40px "IBM Plex Sans Arabic"');await document.fonts.load('400 20px "JetBrains Mono"')}catch(e){}
+ const cv=document.createElement('canvas');cv.width=1600;cv.height=1130;const x=cv.getContext('2d');const ar=S.lang==='ar';
+ x.fillStyle='#121210';x.fillRect(0,0,1600,1130);x.strokeStyle='#ffd400';x.lineWidth=6;x.strokeRect(40,40,1520,1050);x.lineWidth=1.5;x.strokeStyle='#ffd40066';x.strokeRect(62,62,1476,1006);
+ for(let i=0;i<40;i++){x.fillStyle='rgba(255,212,0,'+(0.08+((i*7)%10)/40)+')';x.fillRect(80+i*36,1010-((i*53)%70),14,14)}
+ x.save();x.translate(800,190);x.strokeStyle='#f4ecd8';x.lineWidth=12;x.beginPath();x.moveTo(-50,70);x.lineTo(-50,0);x.arc(0,0,50,Math.PI,0);x.lineTo(50,70);x.stroke();x.fillStyle='#ffd400';x.fillRect(-12,10,24,24);x.fillRect(-12,42,24,24);x.restore();
+ x.textAlign='center';x.direction=ar?'rtl':'ltr';x.fillStyle='#ffd400';x.font='700 30px "JetBrains Mono"';x.fillText('CYBERGATEX × PACKETANDPIXEL',800,320);
+ x.fillStyle='#f4ecd8';x.font='700 64px "IBM Plex Sans Arabic"';x.fillText(ar?'شهادة إتمام':'Certificate of Completion',800,420);
+ x.fillStyle='#a8a08c';x.font='400 30px "IBM Plex Sans Arabic"';x.fillText(ar?'تُمنح هذه الشهادة إلى':'This certifies that',800,500);
+ x.fillStyle='#ffd400';x.font='700 88px "IBM Plex Sans Arabic"';x.fillText(S.nick,800,610);
+ x.fillStyle='#a8a08c';x.font='400 30px "IBM Plex Sans Arabic"';x.fillText(ar?'لإتمامه بنجاح كل الدروس وتحديات CTF في مسار':'has completed every lesson and CTF challenge in',800,690);
+ x.fillStyle='#f4ecd8';x.font='700 52px "IBM Plex Sans Arabic"';x.fillText(title,800,770);
+ x.font='400 26px "JetBrains Mono"';x.fillStyle='#a8a08c';x.direction='ltr';x.fillText(c.date+'   ·   '+c.id+'   ·   '+S.xp+' XP · '+rank(lvl(S.xp)),800,880);
+ const url=cv.toDataURL('image/png');
+ sheet(`<div class="row"><h2 class="grow" style="margin:0">🎓 ${t('certReady')}</h2><button id="shx" aria-label="close">✕</button></div><img src="${url}" alt="certificate" style="width:100%;border-radius:12px;margin:12px 0">
+ <div class="mut sm">${t('certId')}: <span class="mono">${esc(c.id)}</span></div><div class="row" style="margin-top:12px"><button class="pri grow" id="dl">⬇ ${t('download')}</button><button id="cid">${t('copy')} ID</button></div><p class="mut sm" id="dlm"></p>`);
+ $('#cid').onclick=()=>copy(c.id);
+ $('#dl').onclick=async()=>{let ok=false;if(window.Android){try{Android.saveImage(url.split(',')[1],'CyberGateX-'+k+'.png');ok=true;$('#dlm').textContent='✓'}catch(e){}if(ok)return}try{const d=await claude.use('downloads');if(d){const blob=await new Promise(r=>cv.toBlob(r,'image/png'));await d.save({filename:'CyberGateX-'+k+'-certificate.png',data:blob});ok=true}}catch(e){}if(!ok)$('#dlm').textContent=t('longPress')}}
+
+/* ================= boot ================= */
+hdr();route();
+if(typeof claude!=='undefined'&&claude.use)initCloud();
+}
+</script>
+</body>
+</html>

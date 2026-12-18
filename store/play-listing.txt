@@ -1,0 +1,57 @@
+CyberGateX — Google Play store listing
+======================================
+
+App name (max 30):
+CyberGateX
+
+Short description — Arabic (max 80):
+اتعلم الأمن السيبراني بدروس قصيرة وتحديات CTF حقيقية، وخد شهادات باسمك.
+
+Short description — English (max 80):
+Learn cybersecurity with bite-size lessons, real CTF challenges and certificates.
+
+Full description — Arabic:
+CyberGateX من packetandpixel هو بوابتك لعالم الأمن السيبراني من موبايلك.
+
+• 5 مسارات: الشبكات، لينكس، أمن الويب، التشفير والهاش، الأدلة الرقمية وOSINT
+• 14 تحدي CTF تفاعلي بأدوات حقيقية جوه التطبيق: تيرمنال لينكس، محلل حزم شبكة، متصفح للاستطلاع، صفحة دخول فيها SQL Injection، تحدي XSS، محرر JWT، أداة كسر هاش، وعارض ميتاداتا الصور
+• دروس قصيرة بالعربي والإنجليزي، وبعد كل درس اختبار سريع
+• نقاط خبرة، 8 رتب، أيام متتالية، تحدي يومي، و12 إنجاز
+• شهادة باسمك ورقم تحقق لكل مسار تخلصه، تقدر تحفظها في معرض الصور
+• صندوق أدوات: Base64، Hex، ROT13، قيصر، URL، SHA-256، وفك JWT
+• بيشتغل من غير إنترنت، من غير إعلانات، ومن غير جمع أي بيانات
+
+كل التحديات محاكاة آمنة للتعليم بس.
+
+Full description — English:
+CyberGateX by packetandpixel is your gate into cybersecurity, right from your phone.
+
+• 5 paths: networking, Linux, web security, crypto & hashing, forensics & OSINT
+• 14 interactive CTF challenges with real tools built in: a Linux terminal, a packet analyser, a recon browser, a login page vulnerable to SQL injection, an XSS challenge, a JWT editor, a hash cracker and an EXIF viewer
+• Short lessons in Arabic and English, each with a quick quiz
+• XP, 8 ranks, streaks, a daily challenge and 12 achievements
+• A certificate with your name and a verification ID for every path, saved to your gallery
+• Toolkit: Base64, hex, ROT13, Caesar, URL, SHA-256 and JWT decoding
+• Works offline, no ads, no data collection
+
+All challenges are safe simulations for learning only.
+
+Category: Education
+Tags: cybersecurity, CTF, hacking, education, Linux, networking
+Contains ads: No
+In-app purchases: No
+
+Data safety form:
+- Does the app collect or share user data? No
+- (Progress is stored only on the device; the app has no internet permission.)
+
+Content rating questionnaire (IARC):
+- Category: Reference, News, or Educational
+- Violence / sexual content / profanity / drugs / gambling: No
+- User interaction or sharing content between users: No
+- Shares user location: No
+- Digital purchases: No
+
+Target audience: 13+ (educational security content)
+
+Privacy policy URL: (link to privacy-policy.html once hosted publicly)
