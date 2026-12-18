@@ -53,6 +53,10 @@ Release signing reads a local `keystore.properties` file, which is intentionally
 
 <div align="center">
 
-Part of **[packetandpixel](https://github.com/mahmoud-mohamed-sec/packetandpixel00)** — *Code · Learn · Build · Grow*
+Part of **[packetandpixel](https://github.com/mahmoud-mohamed-sec/packetandpixel)** — *Code · Learn · Build · Grow*
 
 </div>
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).
